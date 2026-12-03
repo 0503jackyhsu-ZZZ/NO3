@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>疾病進化論：高血壓篇</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Tone.js 輕鬆治癒背景音樂與互動音效引擎 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC & Fredoka -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      font-size: 100%;
+    }
+
+    /* 純文字放大模式：維持版面外框、間距與舞台尺寸不變，僅放大文字字級與行高 */
+    html[data-font-scale="large"] body,
+    html[data-font-scale="xlarge"] body {
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+
+    /* 放大字體 (+22% 純文字級距) */
+    html[data-font-scale="large"] .text-\[10px\],
+    html[data-font-scale="large"] .text-\[11px\] {
+      font-size: 0.8125rem;
+      line-height: 1.35;
+    }
+    html[data-font-scale="large"] .text-xs,
+    html[data-font-scale="large"] .sm\:text-xs {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    html[data-font-scale="large"] .text-sm,
+    html[data-font-scale="large"] .sm\:text-sm {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+    html[data-font-scale="large"] .text-base,
+    html[data-font-scale="large"] .sm\:text-base {
+      font-size: 1.2rem;
+      line-height: 1.55;
+    }
+    html[data-font-scale="large"] .text-lg,
+    html[data-font-scale="large"] .sm\:text-lg {
+      font-size: 1.35rem;
+      line-height: 1.5;
+    }
+    html[data-font-scale="large"] .text-xl,
+    html[data-font-scale="large"] .sm\:text-xl {
+      font-size: 1.5rem;
+      line-height: 1.45;
+    }
+    html[data-font-scale="large"] .text-2xl,
+    html[data-font-scale="large"] .sm\:text-2xl {
+      font-size: 1.75rem;
+      line-height: 1.4;
+    }
+    html[data-font-scale="large"] .text-3xl,
+    html[data-font-scale="large"] .sm\:text-3xl {
+      font-size: 2.05rem;
+      line-height: 1.35;
+    }
+    html[data-font-scale="large"] .text-4xl,
+    html[data-font-scale="large"] .sm\:text-4xl {
+      font-size: 2.45rem;
+      line-height: 1.3;
+    }
+    html[data-font-scale="large"] .text-5xl,
+    html[data-font-scale="large"] .sm\:text-5xl {
+      font-size: 3.15rem;
+      line-height: 1.25;
+    }
+
+    /* 特大長輩字 (+42% 純文字級距) */
+    html[data-font-scale="xlarge"] .text-\[10px\],
+    html[data-font-scale="xlarge"] .text-\[11px\] {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+    html[data-font-scale="xlarge"] .text-xs,
+    html[data-font-scale="xlarge"] .sm\:text-xs {
+      font-size: 1.075rem;
+      line-height: 1.5;
+    }
+    html[data-font-scale="xlarge"] .text-sm,
+    html[data-font-scale="xlarge"] .sm\:text-sm {
+      font-size: 1.225rem;
+      line-height: 1.55;
+    }
+    html[data-font-scale="xlarge"] .text-base,
+    html[data-font-scale="xlarge"] .sm\:text-base {
+      font-size: 1.375rem;
+      line-height: 1.6;
+    }
+    html[data-font-scale="xlarge"] .text-lg,
+    html[data-font-scale="xlarge"] .sm\:text-lg {
+      font-size: 1.55rem;
+      line-height: 1.55;
+    }
+    html[data-font-scale="xlarge"] .text-xl,
+    html[data-font-scale="xlarge"] .sm\:text-xl {
+      font-size: 1.725rem;
+      line-height: 1.5;
+    }
+    html[data-font-scale="xlarge"] .text-2xl,
+    html[data-font-scale="xlarge"] .sm\:text-2xl {
+      font-size: 2rem;
+      line-height: 1.45;
+    }
+    html[data-font-scale="xlarge"] .text-3xl,
+    html[data-font-scale="xlarge"] .sm\:text-3xl {
+      font-size: 2.3rem;
+      line-height: 1.4;
+    }
+    html[data-font-scale="xlarge"] .text-4xl,
+    html[data-font-scale="xlarge"] .sm\:text-4xl {
+      font-size: 2.7rem;
+      line-height: 1.35;
+    }
+    html[data-font-scale="xlarge"] .text-5xl,
+    html[data-font-scale="xlarge"] .sm\:text-5xl {
+      font-size: 3.4rem;
+      line-height: 1.3;
+    }
+
+    /* 保持卡片插畫圖示固定尺寸，避免純文字放大時連帶撐大圖示 */
+    .card-emoji-icon {
+      font-size: 2.35rem !important;
+      line-height: 1.1 !important;
+    }
+    @media (min-width: 640px) {
+      .card-emoji-icon {
+        font-size: 2.85rem !important;
+      }
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fefce8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-game {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+
+    /* 舞台與角色動畫定義 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.03); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes pulseWarning {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes dizzySpin {
+      0% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+      100% { transform: rotate(-6deg); }
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(180px) translateX(-25px); opacity: 0; }
+    }
+    @keyframes windBlow {
+      0% { transform: translateX(40px); opacity: 0; }
+      40% { opacity: 0.85; }
+      100% { transform: translateX(-80px); opacity: 0; }
+    }
+    @keyframes sunRays {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes dripDrop {
+      0% { transform: translateY(0px); opacity: 1; }
+      100% { transform: translateY(28px); opacity: 0; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.82); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ecgScroll {
+      0% { stroke-dashoffset: 240; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes floatUpFade {
+      0% { transform: translateY(0px) scale(0.9); opacity: 1; }
+      100% { transform: translateY(-34px) scale(1.08); opacity: 0; }
+    }
+
+    .anim-float { animation: floatSlow 2.6s ease-in-out infinite; }
+    .anim-breathe { animation: breathe 2.4s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-blink { animation: blink 4s infinite; transform-origin: center; }
+    .anim-pulse { animation: pulseWarning 1.2s ease-in-out infinite; }
+    .anim-dizzy { animation: dizzySpin 0.9s ease-in-out infinite; }
+    .anim-snow-1 { animation: snowFall 2.4s linear infinite; }
+    .anim-snow-2 { animation: snowFall 3.1s linear infinite 0.8s; }
+    .anim-snow-3 { animation: snowFall 2.7s linear infinite 1.5s; }
+    .anim-wind { animation: windBlow 1.8s ease-in-out infinite; }
+    .anim-sun { animation: sunRays 14s linear infinite; transform-origin: center; }
+    .anim-drip { animation: dripDrop 1.2s ease-in infinite; }
+    .anim-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-ecg { stroke-dasharray: 120; animation: ecgScroll 1.8s linear infinite; }
+    .anim-toast-up { animation: floatUpFade 1.5s ease-out forwards; }
+
+    /* 注音排版優化（小朋友模式專用：獨立字框垂直置中，避免相鄰注音擠壓重疊） */
+    .zhuyin-word {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      vertical-align: bottom;
+      margin: 2px 2px;
+      line-height: 1.15;
+    }
+    .zhuyin-word rt {
+      order: -1;
+      font-size: 0.52em;
+      line-height: 1.05;
+      margin-bottom: 2px;
+      color: #0369a1;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .zhuyin-punct {
+      display: inline-block;
+      vertical-align: bottom;
+      margin: 2px 0;
+      line-height: 1.15;
+    }
+    .text-white .zhuyin-word rt,
+    .bg-rose-600 .zhuyin-word rt,
+    .bg-emerald-600 .zhuyin-word rt,
+    .bg-amber-500 .zhuyin-word rt,
+    .bg-slate-900\/90 .zhuyin-word rt {
+      color: #fef08a;
+    }
+    #btn-help-label .zhuyin-word rt,
+    #btn-help-text .zhuyin-word rt {
+      color: #7c2d12;
+    }
+
+    /* 遊戲按鈕立體Q彈質感 */
+    .btn-game {
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.18), 0 10px 20px rgba(15, 23, 42, 0.12);
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(15, 23, 42, 0.2), 0 14px 24px rgba(15, 23, 42, 0.16);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.2);
+    }
+
+    /* 卡片懸浮特效 */
+    .care-card {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 0 #cbd5e1, 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+    .care-card:hover:not(:disabled) {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 10px 0 #38bdf8, 0 18px 25px -5px rgba(2, 132, 199, 0.22);
+      border-color: #38bdf8;
+    }
+    .care-card:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 2px 0 #0284c7;
+    }
+    .care-card:disabled {
+      opacity: 0.45;
+      filter: grayscale(0.75);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+
+  <!-- 主遊戲容器 -->
+  <div id="app" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-sky-200 overflow-hidden flex flex-col transition-all duration-200">
+
+    <!-- 頂部狀態列 -->
+    <header class="bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl sm:text-3xl bg-white/20 p-1.5 rounded-2xl shadow-inner">🩺</span>
+        <div>
+          <h1 id="header-title" class="text-lg sm:text-xl font-black tracking-wide">疾病進化論：高血壓篇</h1>
+          <p id="header-subtitle" class="text-xs text-sky-100 font-medium">Hypertension GROW • 互動醫療照護模擬</p>
+        </div>
+      </div>
+
+      <!-- 頂部快捷控制區：高齡字體放大 + 使用者模式切換 + AI語音開關 + 玩法說明 -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- 高齡友善三段式字體大小切換按鈕 -->
+        <button id="btn-font-scale" onclick="cycleFontScale()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center gap-1" title="切換字體大小（適合60歲以上長輩閱讀）">
+          <span>🔍</span>
+          <span id="font-scale-label">字體:標準</span>
+        </button>
+
+        <!-- 使用者分流模式切換按鈕 -->
+        <button id="btn-mode-toggle" onclick="toggleUserMode()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-black px-3 py-1.5 rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center gap-1">
+          <span id="mode-icon">🧑</span>
+          <span id="mode-label">成人衛教版</span>
+        </button>
+
+        <!-- 輕鬆背景音樂開關 -->
+        <button id="btn-bgm-toggle" onclick="toggleBGM()" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1" title="開啟或關閉輕鬆背景音樂">
+          <span id="bgm-icon">🎵</span>
+          <span id="bgm-label" class="hidden sm:inline">音樂:開</span>
+        </button>
+
+        <!-- AI 語音敘述開關 -->
+        <button id="btn-voice-toggle" onclick="toggleVoice()" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1" title="開啟或關閉 AI 語音朗讀">
+          <span id="voice-icon">🔊</span>
+          <span id="voice-label" class="hidden sm:inline">AI語音:開</span>
+        </button>
+
+        <button onclick="openHelpModal()" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1">
+          <span>📖</span> <span id="header-help-text">解說</span>
+        </button>
+
+        <button id="btn-restart-top" onclick="resetToTitle()" class="hidden bg-rose-500 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1 shadow">
+          <span>🔄</span> <span>重來</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 畫面一：開頭標題畫面 (包含開始遊戲按鈕、遊戲解說按鈕、使用者分流選擇) -->
+    <!-- ===================================================================== -->
+    <section id="screen-title" class="p-6 sm:p-10 flex flex-col items-center text-center bg-gradient-to-b from-sky-50/70 to-white">
+      <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-700 font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-3 shadow-sm border border-rose-200">
+        <span>❤️ 衛教專題互動遊戲</span>
+        <span>•</span>
+        <span>60歲高血壓患者照護挑戰</span>
+      </div>
+
+      <h2 id="title-main-heading" class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-2 leading-tight">
+        疾病進化論：<span class="text-rose-600">高血壓篇</span>
+      </h2>
+      <p id="title-sub-desc" class="text-slate-600 max-w-xl text-sm sm:text-base mb-5 leading-relaxed">
+        一位平時沒有任何症狀的 60 歲男性，運動後血壓突然飆升至 <strong class="text-rose-600">180/120 mmHg</strong> 並倒地！
+        請透過點擊六張治療與照護卡片的順序，幫助他穩定血壓、重拾健康！
+      </p>
+
+      <!-- 使用者分流選擇器（滿足老師與業師建議：分年齡層＋小朋友注音插畫AI語音版） -->
+      <div class="w-full max-w-lg bg-white rounded-2xl p-3 mb-3 border-2 border-sky-200 shadow-sm">
+        <p class="text-xs font-black text-slate-500 mb-2">👇 請選擇遊玩對象模式（可隨時於右上角切換）：</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="select-mode-kid" onclick="setUserMode('kid')" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-amber-400 transition flex flex-col items-center text-center">
+            <span class="text-2xl mb-0.5">👦</span>
+            <span class="font-black text-sm text-slate-800">小朋友學習版</span>
+            <span class="text-[11px] font-bold text-amber-700">完整注音 • 插畫 • AI語音</span>
+          </button>
+          <button id="select-mode-adult" onclick="setUserMode('adult')" class="p-2.5 rounded-xl border-2 border-sky-500 bg-sky-50 transition flex flex-col items-center text-center">
+            <span class="text-2xl mb-0.5">🧑</span>
+            <span class="font-black text-sm text-slate-800">成人／衛教版</span>
+            <span class="text-[11px] font-bold text-sky-700">完整臨床照護 • 情境挑戰</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 高齡長輩友善：三段式無損版面字體大小選擇器 -->
+      <div class="w-full max-w-lg bg-emerald-50/80 rounded-2xl p-3 mb-5 border-2 border-emerald-200 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-black text-emerald-900 flex items-center gap-1">
+            <span>👴</span> <span>長輩閱讀字體調整（純文字放大・版面不跑版）：</span>
+          </span>
+          <span id="title-font-badge" class="text-[11px] font-black text-emerald-700 bg-white px-2 py-0.5 rounded-full border border-emerald-200">目前：標準 100%</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="font-btn-normal" onclick="setFontScale('normal')" class="py-2 px-2 rounded-xl border-2 border-emerald-500 bg-white text-emerald-900 font-black text-xs sm:text-sm shadow-sm transition">
+            標準字體
+          </button>
+          <button id="font-btn-large" onclick="setFontScale('large')" class="py-2 px-2 rounded-xl border-2 border-slate-200 bg-white/70 hover:border-emerald-400 text-slate-700 font-black text-xs sm:text-sm transition">
+            🔍 放大字體
+          </button>
+          <button id="font-btn-xlarge" onclick="setFontScale('xlarge')" class="py-2 px-2 rounded-xl border-2 border-slate-200 bg-white/70 hover:border-emerald-400 text-slate-700 font-black text-xs sm:text-sm transition">
+            🔎 特大長輩字
+          </button>
+        </div>
+      </div>
+
+      <!-- 首頁Q版插畫預覽（升級版60歲阿伯） -->
+      <div id="title-hero-illus" class="w-full max-w-md bg-gradient-to-b from-sky-100 to-emerald-50 rounded-3xl p-3.5 mb-6 border-2 border-sky-200 shadow-inner relative overflow-hidden">
+      </div>
+
+      <!-- 開頭兩個主按鈕：開始遊戲 & 遊戲解說 -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md">
+        <button id="btn-start-game" onclick="startOpeningCutscene()" class="btn-game w-full sm:w-1/2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-lg sm:text-xl py-4 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+          <span>▶️</span>
+          <span id="btn-start-label">開始遊戲</span>
+        </button>
+        <button id="btn-open-help" onclick="openHelpModal()" class="btn-game w-full sm:w-1/2 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-slate-900 font-black text-lg sm:text-xl py-4 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+          <span>📘</span>
+          <span id="btn-help-label">遊戲解說</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 畫面二：開頭劇情動畫 (60歲無症狀高血壓患者運動後飆至180/120倒地)     -->
+    <!-- ===================================================================== -->
+    <section id="screen-cutscene" class="hidden p-5 sm:p-8 flex flex-col items-center text-center bg-slate-900 text-white">
+      <div class="w-full max-w-2xl flex items-center justify-between mb-3">
+        <span id="cutscene-badge" class="bg-rose-600 text-white text-xs sm:text-sm font-black px-3.5 py-1 rounded-full animate-pulse">
+          前情提要 (1 / 4)
+        </span>
+        <div class="flex items-center gap-2">
+          <button onclick="replayCurrentCutsceneVoice()" class="text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-amber-300 font-bold px-3 py-1 rounded-lg transition">
+            🔊 重聽語音
+          </button>
+          <button onclick="skipCutsceneToGame()" class="text-xs sm:text-sm text-slate-300 hover:text-white underline font-bold px-2 py-1">
+            跳過動畫 ⏭️
+          </button>
+        </div>
+      </div>
+
+      <!-- 劇情動畫主畫布 -->
+      <div id="cutscene-stage" class="w-full max-w-2xl h-64 sm:h-72 bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl border-2 border-slate-700 shadow-2xl relative overflow-hidden flex items-center justify-center p-4 mb-5">
+      </div>
+
+      <!-- 劇情字幕框（支援小朋友注音自動切換） -->
+      <div class="w-full max-w-2xl bg-slate-800/90 border border-slate-700 rounded-2xl p-4 sm:p-5 mb-5 min-h-[6rem] flex items-center justify-center">
+        <p id="cutscene-text" class="text-base sm:text-lg font-bold text-amber-200 leading-relaxed"></p>
+      </div>
+
+      <button id="btn-cutscene-next" onclick="nextCutsceneFrame()" class="btn-game bg-sky-500 hover:bg-sky-400 text-white font-black text-base sm:text-lg py-3 px-8 rounded-2xl">
+        下一幕 ▶
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 畫面三：主遊戲互動舞台 + 六張卡片進化選擇區                         -->
+    <!-- ===================================================================== -->
+    <section id="screen-game" class="hidden p-3 sm:p-5 flex flex-col gap-4 bg-slate-50">
+
+      <!-- 頂部生理監測儀表板 -->
+      <div id="dashboard-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-white p-3 rounded-2xl border-2 border-slate-200 shadow-sm">
+        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 flex flex-col justify-center">
+          <span class="text-xs text-slate-500 font-bold">患者基本資料</span>
+          <span class="text-sm sm:text-base font-black text-slate-800">👴 60歲男性 (無病史自覺)</span>
+        </div>
+        <div id="bp-card" class="bg-rose-50 rounded-xl p-2.5 border-2 border-rose-300 flex flex-col justify-center transition-colors duration-300">
+          <span class="text-xs text-rose-600 font-bold">目前血壓數值</span>
+          <span id="bp-display" class="text-lg sm:text-xl font-black text-rose-600 font-game">180 / 120 <span class="text-xs font-bold">mmHg</span></span>
+        </div>
+        <div class="bg-sky-50 rounded-xl p-2.5 border border-sky-200 flex flex-col justify-center">
+          <span class="text-xs text-sky-700 font-bold">治療照護進度</span>
+          <span id="step-display" class="text-base sm:text-lg font-black text-sky-800">第 0 / 6 步</span>
+        </div>
+        <div class="bg-amber-50 rounded-xl p-2.5 border border-amber-200 flex flex-col justify-center">
+          <span class="text-xs text-amber-700 font-bold">小人目前狀態</span>
+          <span id="status-display" class="text-sm sm:text-base font-black text-rose-600">🚨 劇烈不適倒地</span>
+        </div>
+      </div>
+
+      <!-- 小朋友模式專用：親切小幫手引導提示條（成人模式自動隱藏） -->
+      <div id="kid-helper-banner" class="hidden bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-300 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl shrink-0">🐥</span>
+          <p id="kid-helper-text" class="text-sm sm:text-base font-black text-amber-900 leading-snug"></p>
+        </div>
+        <button onclick="replayKidHelperVoice()" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-black px-2.5 py-1.5 rounded-xl shadow-sm transition">
+          🔊 聽提示
+        </button>
+      </div>
+
+      <!-- 主視覺動畫舞台 (Q版小人與環境互動特效 + 即時心電圖脈搏監視器) -->
+      <div class="relative w-full h-64 sm:h-80 rounded-3xl border-4 border-sky-300 shadow-inner overflow-hidden bg-gradient-to-b from-sky-100 via-blue-50 to-emerald-100">
+        <!-- SVG 動態場景層 -->
+        <svg id="game-stage-svg" viewBox="0 0 680 300" class="w-full h-full preserve-3d">
+          <!-- 背景層（天空、地板、太陽或雪花特效） -->
+          <g id="stage-bg-effects"></g>
+
+          <!-- 醫院／居家地板 -->
+          <ellipse cx="340" cy="268" rx="295" ry="22" fill="#cbd5e1" opacity="0.65" />
+
+          <!-- 左上角即時心電圖脈搏監視器 (ECG Monitor) -->
+          <g id="stage-ecg-monitor" transform="translate(18, 16)">
+            <rect width="116" height="48" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <text id="ecg-bpm-text" x="10" y="15" font-size="9" font-weight="900" fill="#f43f5e" font-family="monospace">❤️ HR: 138 bpm</text>
+            <path id="ecg-wave-path" d="M8 34 L26 34 L32 22 L38 42 L44 16 L50 40 L56 34 L76 34 L82 22 L88 42 L94 16 L100 40 L108 34"
+                  fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="anim-ecg" />
+          </g>
+
+          <!-- 道具與桌子層（小桌子、血壓計、水煮蔬菜碗） -->
+          <g id="stage-props"></g>
+
+          <!-- 主角 60歲高血壓Q版小人層 -->
+          <g id="stage-patient"></g>
+
+          <!-- 醫生小人與點滴架層 -->
+          <g id="stage-doctor"></g>
+
+          <!-- 前景天氣與狀態特效層（吹風、雪花、愛心光芒、連攜提示） -->
+          <g id="stage-fg-effects"></g>
+        </svg>
+
+        <!-- 舞台底部即時行動旁白條 + 語音重聽 -->
+        <div class="absolute bottom-2.5 left-3 right-3 bg-slate-900/85 backdrop-blur-sm text-white px-4 py-2 rounded-2xl flex items-center justify-between gap-2 shadow-lg">
+          <div class="flex items-center gap-2 overflow-hidden">
+            <span class="text-lg shrink-0">💬</span>
+            <p id="stage-narration" class="text-xs sm:text-sm font-bold text-amber-200 leading-snug">
+              小人因高血壓危象倒地！請點擊下方六張卡片開始治療與照護。
+            </p>
+          </div>
+          <button onclick="replayStageVoice()" class="shrink-0 bg-white/15 hover:bg-white/25 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-xl transition" title="重聽目前旁白">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- 進化等級進度列 (GROW 風格 Lv.1 ~ Lv.MAX 狀態追蹤 + 連攜加成顯示) -->
+      <div class="bg-white p-3 rounded-2xl border-2 border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs sm:text-sm font-black text-slate-700 flex items-center gap-1.5">
+            <span>📊</span> 治療照護進化狀態（組合連攜可加速進化，全部 Lv.MAX 達成完美結局！）
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="combo-badge" class="hidden text-xs font-black text-emerald-700 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">
+              ✨ 連攜加成 x0
+            </span>
+            <span id="chosen-order-preview" class="text-xs font-bold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full">
+              尚未選擇卡片
+            </span>
+          </div>
+        </div>
+        <div id="evolution-bars" class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+          <!-- 動態產生 6 項進化等級條 -->
+        </div>
+      </div>
+
+      <!-- 下方六張治療與照護卡片區 -->
+      <div>
+        <div class="flex items-center justify-between mb-2 px-1">
+          <h3 id="cards-instruction-title" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
+            <span>👇</span> 請依序點擊卡片（點擊會跳出衛教視窗說明功能）：
+          </h3>
+          <button onclick="restartCurrentGame()" class="text-xs font-bold text-slate-500 hover:text-rose-600 underline">
+            重新洗牌順序
+          </button>
+        </div>
+        <div id="cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+          <!-- 動態產生 6 張卡片 -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 畫面四：三種結局結算畫面                                              -->
+    <!-- ===================================================================== -->
+    <section id="screen-ending" class="hidden p-6 sm:p-10 flex flex-col items-center text-center bg-gradient-to-b from-slate-50 to-white">
+      <div id="ending-badge" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black mb-3 shadow-sm">
+        結局判定
+      </div>
+
+      <h2 id="ending-title" class="text-2xl sm:text-4xl font-black text-slate-800 mb-3 leading-snug">
+        結局標題
+      </h2>
+
+      <!-- 結局專屬Q版插畫 -->
+      <div id="ending-illustration" class="w-full max-w-sm h-44 rounded-3xl border-4 shadow-inner flex items-center justify-center mb-4 overflow-hidden">
+      </div>
+
+      <div class="flex items-center gap-2 mb-3">
+        <button onclick="replayEndingVoice()" class="bg-sky-100 hover:bg-sky-200 text-sky-800 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full transition flex items-center gap-1.5">
+          <span>🔊</span> 重聽結局語音解說
+        </button>
+      </div>
+
+      <p id="ending-desc" class="text-slate-700 max-w-xl text-sm sm:text-base leading-relaxed font-medium mb-5 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        結局詳細解說
+      </p>
+
+      <!-- 玩家本次點擊順序與進化回顧 -->
+      <div class="w-full max-w-2xl bg-slate-100 rounded-2xl p-4 mb-6 text-left border border-slate-200">
+        <h4 class="text-xs sm:text-sm font-black text-slate-700 mb-2">📋 你的治療照護順序與各項目最終進化等級：</h4>
+        <div id="ending-summary-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 w-full max-w-md">
+        <button onclick="restartCurrentGame()" class="btn-game w-full sm:w-1/2 bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3.5 px-6 rounded-2xl text-base">
+          🔄 調整順序再玩一次
+        </button>
+        <button onclick="resetToTitle()" class="btn-game w-full sm:w-1/2 bg-slate-700 hover:bg-slate-800 text-white font-black py-3.5 px-6 rounded-2xl text-base">
+          🏠 回到首頁
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈跳視窗 1：點擊卡片時跳出的功能衛教說明視窗 (含插畫、注音與AI語音)     -->
+  <!-- ======================================================================= -->
+  <div id="modal-card-info" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-card-box" class="anim-pop bg-white w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl border-4 border-sky-400 shadow-2xl">
+      <div class="bg-gradient-to-r from-sky-500 to-cyan-500 px-5 py-3.5 text-white flex items-center justify-between sticky top-0 z-10">
+        <div class="flex items-center gap-2">
+          <span id="modal-card-icon" class="text-2xl bg-white/20 p-1 rounded-xl">💊</span>
+          <h3 id="modal-card-title" class="text-lg font-black">卡片名稱</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="replayCardModalVoice()" class="text-xs font-black bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-full transition" title="重聽語音">
+            🔊 朗讀
+          </button>
+          <span id="modal-card-step" class="text-xs font-black bg-white/25 px-2.5 py-1 rounded-full">第 1 步</span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 text-center">
+        <!-- 卡片專屬小插畫預覽 -->
+        <div id="modal-card-illus" class="w-full h-28 bg-sky-50/70 rounded-2xl border border-sky-200 mb-3 flex items-center justify-center overflow-hidden">
+        </div>
+
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 mb-3 text-left">
+          <p class="text-xs font-black text-amber-700 uppercase tracking-wider mb-1">💡 醫療與照護功能說明：</p>
+          <p id="modal-card-desc" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+            說明內容
+          </p>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 mb-5 text-left flex items-center gap-2.5">
+          <span class="text-xl">🎬</span>
+          <div>
+            <p class="text-xs font-bold text-sky-700">接下來小人執行的動作：</p>
+            <p id="modal-card-action" class="text-xs sm:text-sm font-bold text-slate-700">動作預覽</p>
+          </div>
+        </div>
+
+        <button id="btn-confirm-card" onclick="confirmCardAction()" class="btn-game w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-base sm:text-lg py-3.5 px-6 rounded-2xl">
+          我知道了，開始執行！ ✅
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈跳視窗 2：突發情境狀況考驗視窗 (治療過程中隨機出現，增加組合變化度！) -->
+  <!-- ======================================================================= -->
+  <div id="modal-random-event" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-event-box" class="anim-pop bg-white w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl border-4 border-amber-400 shadow-2xl">
+      <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-3.5 text-white flex items-center justify-between sticky top-0 z-10">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">⚡</span>
+          <h3 class="text-lg font-black">突發情境考驗！</h3>
+        </div>
+        <button onclick="replayEventModalVoice()" class="text-xs font-black bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-full transition">
+          🔊 重聽
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 text-center">
+        <!-- 突發情境專屬插畫 -->
+        <div id="event-modal-illus" class="w-full h-28 bg-amber-50 rounded-2xl border-2 border-amber-200 mb-3 flex items-center justify-center overflow-hidden">
+        </div>
+
+        <h4 id="event-modal-title" class="text-lg sm:text-xl font-black text-slate-800 mb-2">
+          情境標題
+        </h4>
+        <p id="event-modal-desc" class="text-sm sm:text-base font-bold text-slate-600 mb-4 leading-relaxed">
+          情境描述
+        </p>
+
+        <div class="flex flex-col gap-2.5 text-left">
+          <button id="btn-event-opt-a" onclick="resolveRandomEvent('A')" class="btn-game w-full bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-slate-800 font-bold p-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2.5">
+            <span class="bg-sky-500 text-white font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">A</span>
+            <span id="event-opt-a-text">選項 A</span>
+          </button>
+          <button id="btn-event-opt-b" onclick="resolveRandomEvent('B')" class="btn-game w-full bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 text-slate-800 font-bold p-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2.5">
+            <span class="bg-rose-500 text-white font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">B</span>
+            <span id="event-opt-b-text">選項 B</span>
+          </button>
+        </div>
+
+        <!-- 小朋友模式答錯時的溫柔重選提示框 -->
+        <div id="event-retry-banner" class="hidden mt-3 bg-amber-100 border-2 border-amber-400 text-amber-900 rounded-2xl p-3 text-sm font-black leading-relaxed">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈跳視窗 3：遊戲解說彈跳視窗                                            -->
+  <!-- ======================================================================= -->
+  <div id="modal-help" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="anim-pop bg-white w-full max-w-lg rounded-3xl border-4 border-amber-400 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-gradient-to-r from-amber-400 to-orange-400 px-5 py-3.5 text-slate-900 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📘</span>
+          <h3 id="help-modal-title" class="text-lg sm:text-xl font-black">遊戲解說與高血壓衛教規則</h3>
+        </div>
+        <button onclick="closeHelpModal()" class="bg-white/60 hover:bg-white text-slate-900 font-black w-8 h-8 rounded-full flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div id="help-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+      </div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200">
+        <button onclick="closeHelpModal()" class="btn-game w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-3 rounded-2xl text-base">
+          了解規則，返回遊戲！ 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整注音對照表與雙模式（小朋友注音插畫版 vs 成人完整衛教版）資料庫
+    // =========================================================================
+    const BOPOMOFO_MAP = {
+      '疾': 'ㄐㄧˊ', '病': 'ㄅㄧㄥˋ', '進': 'ㄐㄧㄣˋ', '化': 'ㄏㄨㄚˋ', '論': 'ㄌㄨㄣˋ',
+      '高': 'ㄍㄠ', '血': 'ㄒㄧㄝˇ', '壓': 'ㄧㄚ', '篇': 'ㄆㄧㄢ', '搶': 'ㄑㄧㄤˇ',
+      '救': 'ㄐㄧㄡˋ', '歲': 'ㄙㄨㄟˋ', '阿': 'ㄚ', '伯': 'ㄅㄛˊ', '大': 'ㄉㄚˋ',
+      '作': 'ㄗㄨㄛˋ', '戰': 'ㄓㄢˋ', '開': 'ㄎㄞ', '始': 'ㄕˇ', '遊': 'ㄧㄡˊ',
+      '戲': 'ㄒㄧˋ', '解': 'ㄐㄧㄝˇ', '說': 'ㄕㄨㄛ', '醫': 'ㄧ', '生': 'ㄕㄥ',
+      '小': 'ㄒㄧㄠˇ', '人': 'ㄖㄣˊ', '上': 'ㄕㄤˋ', '臂': 'ㄅㄧˋ', '帶': 'ㄉㄞˋ',
+      '式': 'ㄕˋ', '電': 'ㄉㄧㄢˋ', '子': 'ㄗˇ', '計': 'ㄐㄧˋ', '低': 'ㄉㄧ',
+      '鹽': 'ㄧㄢˊ', '飲': 'ㄧㄣˇ', '食': 'ㄕˊ', '衣': 'ㄧ', '藥': 'ㄧㄠˋ',
+      '丸': 'ㄨㄢˊ', '愛': 'ㄞˋ', '心': 'ㄒㄧㄣ', '給': 'ㄍㄟˇ', '予': 'ㄩˇ',
+      '物': 'ㄨˋ', '治': 'ㄓˋ', '療': 'ㄌㄧㄠˊ', '打': 'ㄉㄚˇ', '點': 'ㄉㄧㄢˇ',
+      '滴': 'ㄉㄧ', '每': 'ㄇㄟˇ', '天': 'ㄊㄧㄢ', '早': 'ㄗㄠˇ', '晚': 'ㄨㄢˇ',
+      '各': 'ㄍㄜˋ', '測': 'ㄘㄜˋ', '量': 'ㄌㄧㄤˊ', '一': 'ㄧ', '次': 'ㄘˋ',
+      '並': 'ㄅㄧㄥˋ', '記': 'ㄐㄧˋ', '錄': 'ㄌㄨˋ', '注': 'ㄓㄨˋ', '意': 'ㄧˋ',
+      '時': 'ㄕˊ', '手': 'ㄕㄡˇ', '擺': 'ㄅㄞˇ', '放': 'ㄈㄤˋ', '與': 'ㄩˇ',
+      '臟': 'ㄗㄤˋ', '同': 'ㄊㄨㄥˊ', '禁': 'ㄐㄧㄣˋ', '鈉': 'ㄋㄚˋ', '例': 'ㄌㄧˋ',
+      '如': 'ㄖㄨˊ', '乳': 'ㄖㄨˇ', '酪': 'ㄌㄠˋ', '燻': 'ㄒㄩㄣ', '雞': 'ㄐㄧ',
+      '香': 'ㄒㄧㄤ', '腸': 'ㄔㄤˊ', '肉': 'ㄖㄡˋ', '醬': 'ㄐㄧㄤˋ', '菜': 'ㄘㄞˋ',
+      '罐': 'ㄍㄨㄢˋ', '頭': 'ㄊㄡˊ', '品': 'ㄆㄧㄣˇ', '等': 'ㄉㄥˇ', '吃': 'ㄔ',
+      '水': 'ㄕㄨㄟˇ', '煮': 'ㄓㄨˇ', '清': 'ㄑㄧㄥ', '淡': 'ㄉㄢˋ', '蔬': 'ㄕㄨ',
+      '冬': 'ㄉㄨㄥ', '應': 'ㄧㄥ', '適': 'ㄕˋ', '當': 'ㄉㄤ', '保': 'ㄅㄠˇ',
+      '暖': 'ㄋㄨㄢˇ', '外': 'ㄨㄞˋ', '出': 'ㄔㄨ', '戴': 'ㄉㄞˋ', '帽': 'ㄇㄠˋ',
+      '套': 'ㄊㄠˋ', '避': 'ㄅㄧˋ', '免': 'ㄇㄧㄢˇ', '管': 'ㄍㄨㄢˇ', '劇': 'ㄐㄩˋ',
+      '烈': 'ㄌㄧㄝˋ', '收': 'ㄕㄡ', '縮': 'ㄙㄨㄛ', '穿': 'ㄔㄨㄢ', '著': 'ㄓㄜ˙',
+      '雪': 'ㄒㄩㄝˇ', '花': 'ㄏㄨㄚ', '定': 'ㄉㄧㄥˋ', '期': 'ㄑㄧˊ', '回': 'ㄏㄨㄟˊ',
+      '診': 'ㄓㄣˇ', '按': 'ㄢˋ', '服': 'ㄈㄨˊ', '維': 'ㄨㄟˊ', '持': 'ㄔˊ',
+      '穩': 'ㄨㄣˇ', '性': 'ㄒㄧㄥˋ', '情': 'ㄑㄧㄥˊ', '鬆': 'ㄙㄨㄥ',
+      '緒': 'ㄒㄩˋ', '規': 'ㄍㄨㄟ', '律': 'ㄌㄩˋ', '活': 'ㄏㄨㄛˊ', '不': 'ㄅㄨˋ',
+      '熬': 'ㄠˊ', '夜': 'ㄧㄝˋ', '雙': 'ㄕㄨㄤ', '叉': 'ㄔㄚ', '腰': 'ㄧㄠ',
+      '充': 'ㄔㄨㄥ', '滿': 'ㄇㄢˇ', '力': 'ㄌㄧˋ', '太': 'ㄊㄞˋ', '陽': 'ㄧㄤˊ',
+      '痛': 'ㄊㄨㄥˋ', '暈': 'ㄩㄣ', '噁': 'ㄜˇ', '視': 'ㄕˋ', '模': 'ㄇㄛˊ',
+      '糊': 'ㄏㄨˊ', '倒': 'ㄉㄠˇ', '地': 'ㄉㄧˋ', '運': 'ㄩㄣˋ', '動': 'ㄉㄨㄥˋ',
+      '後': 'ㄏㄡˋ', '變': 'ㄅㄧㄢˋ', '很': 'ㄏㄣˇ', '快': 'ㄎㄨㄞˋ', '幫': 'ㄅㄤ',
+      '他': 'ㄊㄚ', '健': 'ㄐㄧㄢˋ', '康': 'ㄎㄤ', '吧': 'ㄅㄚ˙', '寒': 'ㄏㄢˊ',
+      '流': 'ㄌㄧㄡˊ', '來': 'ㄌㄞˊ', '了': 'ㄌㄜ˙', '冷': 'ㄌㄥˇ', '風': 'ㄈㄥ',
+      '吹': 'ㄔㄨㄟ', '怎': 'ㄗㄣˇ', '麼': 'ㄇㄜ˙', '辦': 'ㄅㄢˋ', '鹹': 'ㄒㄧㄢˊ',
+      '好': 'ㄏㄠˇ', '睡': 'ㄕㄨㄟˋ', '覺': 'ㄐㄧㄠˋ', '停': 'ㄊㄧㄥˊ', '危': 'ㄨㄟˊ',
+      '險': 'ㄒㄧㄢˇ', '死': 'ㄙˇ', '亡': 'ㄨㄤˊ', '順': 'ㄕㄨㄣˋ', '序': 'ㄒㄩˋ',
+      '可': 'ㄎㄜˇ', '以': 'ㄧˇ', '再': 'ㄗㄞˋ', '思': 'ㄙ', '考': 'ㄎㄠˇ',
+      '擊': 'ㄐㄧˊ', '卡': 'ㄎㄚˇ', '片': 'ㄆㄧㄢˋ', '決': 'ㄐㄩㄝˊ',
+      '突': 'ㄊㄨˊ', '發': 'ㄈㄚ', '狀': 'ㄓㄨㄤˋ', '況': 'ㄎㄨㄤˋ', '恢': 'ㄏㄨㄟ',
+      '復': 'ㄈㄨˋ', '故': 'ㄍㄨˋ', '事': 'ㄕˋ', '什': 'ㄕㄣˊ', '玩': 'ㄨㄢˊ',
+      '呢': 'ㄋㄜ˙', '選': 'ㄒㄩㄢˇ', '六': 'ㄌㄧㄡˋ', '張': 'ㄓㄤ', '重': 'ㄓㄨㄥˋ',
+      '要': 'ㄧㄠˋ', '喔': 'ㄛ', '中': 'ㄓㄨㄥ', '間': 'ㄐㄧㄢ', '會': 'ㄏㄨㄟˋ',
+      '現': 'ㄒㄧㄢˋ', '對': 'ㄉㄨㄟˋ', '方': 'ㄈㄤ', '法': 'ㄈㄚˇ', '護': 'ㄏㄨˋ',
+      '三': 'ㄙㄢ', '種': 'ㄓㄨㄥˇ', '結': 'ㄐㄧㄝˊ', '局': 'ㄐㄩˊ', '完': 'ㄨㄢˊ',
+      '善': 'ㄕㄢˋ', '的': 'ㄉㄜ˙', '使': 'ㄕˇ', '患': 'ㄏㄨㄢˋ', '者': 'ㄓㄜˇ',
+      '態': 'ㄊㄞˋ', '過': 'ㄍㄨㄛˋ', '程': 'ㄔㄥˊ', '及': 'ㄐㄧˊ', '知': 'ㄓ',
+      '識': 'ㄕˋ', '平': 'ㄆㄧㄥˊ', '沒': 'ㄇㄟˊ', '有': 'ㄧㄡˇ', '舒': 'ㄕㄨ',
+      '道': 'ㄉㄠˋ', '自': 'ㄗˋ', '己': 'ㄐㄧˇ', '這': 'ㄓㄜˋ', '然': 'ㄖㄢˊ',
+      '飆': 'ㄅㄧㄠ', '忙': 'ㄇㄤˊ', '讓': 'ㄖㄤˋ', '降': 'ㄐㄧㄤˋ',
+      '下': 'ㄒㄧㄚˋ', '慢': 'ㄇㄢˋ', '囉': 'ㄌㄨㄛ˙', '桌': 'ㄓㄨㄛ', '和': 'ㄏㄜˊ',
+      '樣': 'ㄧㄤˋ', '坐': 'ㄗㄨㄛˋ', '把': 'ㄅㄚˇ', '用': 'ㄩㄥˋ', '旁': 'ㄆㄤˊ',
+      '邊': 'ㄅㄧㄢ', '版': 'ㄅㄢˇ', '機': 'ㄐㄧ', '綁': 'ㄅㄤˇ', '在': 'ㄗㄞˋ',
+      '處': 'ㄔㄨˋ', '改': 'ㄍㄞˇ', '口': 'ㄎㄡˇ', '味': 'ㄨㄟˋ', '門': 'ㄇㄣˊ',
+      '身': 'ㄕㄣ', '體': 'ㄊㄧˇ', '才': 'ㄘㄞˊ', '也': 'ㄧㄝˇ', '怕': 'ㄆㄚˋ',
+      '溫': 'ㄨㄣ', '特': 'ㄊㄜˋ', '效': 'ㄒㄧㄠˋ', '但': 'ㄉㄢˋ', '得': 'ㄉㄜ˙',
+      '院': 'ㄩㄢˋ', '看': 'ㄎㄢˋ', '配': 'ㄆㄟˋ', '氣': 'ㄑㄧˋ', '起': 'ㄑㄧˇ',
+      '光': 'ㄍㄨㄤ', '公': 'ㄍㄨㄥ', '面': 'ㄇㄧㄢˋ', '想': 'ㄒㄧㄤˇ', '散': 'ㄙㄢˋ',
+      '步': 'ㄅㄨˋ', '該': 'ㄍㄞ', '短': 'ㄉㄨㄢˇ', '袖': 'ㄒㄧㄡˋ', '直': 'ㄓˊ',
+      '接': 'ㄐㄧㄝ', '跑': 'ㄆㄠˇ', '多': 'ㄉㄨㄛ', '家': 'ㄐㄧㄚ', '叫': 'ㄐㄧㄠˋ',
+      '全': 'ㄑㄩㄢˊ', '部': 'ㄅㄨˋ', '還': 'ㄏㄞˊ', '嗎': 'ㄇㄚ˙', '掉': 'ㄉㄧㄠˋ',
+      '半': 'ㄅㄢˋ', '激': 'ㄐㄧ', '已': 'ㄧˇ', '經': 'ㄐㄧㄥ', '兩': 'ㄌㄧㄤˇ',
+      '喊': 'ㄏㄢˇ', '緊': 'ㄐㄧㄣˇ', '關': 'ㄍㄨㄢ', '深': 'ㄕㄣ', '呼': 'ㄏㄨ',
+      '吸': 'ㄒㄧ', '繼': 'ㄐㄧˋ', '續': 'ㄒㄩˋ', '請': 'ㄑㄧㄥˇ', '執': 'ㄓˊ',
+      '行': 'ㄒㄧㄥˊ', '我': 'ㄨㄛˇ', '明': 'ㄇㄧㄥˊ', '功': 'ㄍㄨㄥ', '能': 'ㄋㄥˊ',
+      '級': 'ㄐㄧˊ', '就': 'ㄐㄧㄡˋ', '棒': 'ㄅㄤˋ', '你': 'ㄋㄧˇ', '正': 'ㄓㄥˋ',
+      '確': 'ㄑㄩㄝˋ', '秘': 'ㄇㄧˋ', '訣': 'ㄐㄩㄝˊ', '先': 'ㄒㄧㄢ', '找': 'ㄓㄠˇ',
+      '最': 'ㄗㄨㄟˋ', '脫': 'ㄊㄨㄛ', '離': 'ㄌㄧˊ', '更': 'ㄍㄥˋ', '試': 'ㄕˋ',
+      '提': 'ㄊㄧˊ', '示': 'ㄕˋ', '趕': 'ㄍㄢˇ', '第': 'ㄉㄧˋ', '急': 'ㄐㄧˊ',
+      '之': 'ㄓ', '為': 'ㄨㄟˊ', '何': 'ㄏㄜˊ', '是': 'ㄕˋ',
+      '或': 'ㄏㄨㄛˋ', '跳': 'ㄊㄧㄠˋ', '畫': 'ㄏㄨㄚˋ', '幕': 'ㄇㄨˋ', '調': 'ㄊㄧㄠˊ',
+      '整': 'ㄓㄥˇ', '玩': 'ㄨㄢˊ', '回': 'ㄏㄨㄟˊ', '首': 'ㄕㄡˇ', '頁': 'ㄧㄝˋ',
+      '依': 'ㄧ', '窗': 'ㄔㄨㄤ', '餐': 'ㄘㄢ', '晚': 'ㄨㄢˇ', '球': 'ㄑㄧㄡˊ',
+      '賽': 'ㄙㄞˋ', '點': 'ㄉㄧㄢˇ', '電': 'ㄉㄧㄢˋ', '加': 'ㄐㄧㄚ', '油': 'ㄧㄡˊ',
+      '糟': 'ㄗㄠ', '糕': 'ㄍㄠ', '利': 'ㄌㄧˋ',
+      // 補齊所有缺漏字元與兒童模式常用字
+      '伴': 'ㄅㄢˋ', '隨': 'ㄙㄨㄟˊ', '屬': 'ㄕㄨˇ', '於': 'ㄩˊ', '症': 'ㄓㄥˋ',
+      '必': 'ㄅㄧˋ', '須': 'ㄒㄩ', '若': 'ㄖㄨㄛˋ', '延': 'ㄧㄢˊ', '誤': 'ㄨˋ',
+      '應': 'ㄧㄥ', '變': 'ㄅㄧㄢˋ', '錯': 'ㄘㄨㄛˋ', '將': 'ㄐㄧㄤ', '導': 'ㄉㄠˇ',
+      '致': 'ㄓˋ', '嚴': 'ㄧㄢˊ', '併': 'ㄅㄧㄥˋ', '甚': 'ㄕㄣˋ', '至': 'ㄓˋ',
+      '吐': 'ㄊㄨˇ', '眼': 'ㄧㄢˇ', '睛': 'ㄐㄧㄥ', '站': 'ㄓㄢˋ', '把': 'ㄅㄚˇ',
+      '其': 'ㄑㄧˊ', '習': 'ㄒㄧˊ', '慣': 'ㄍㄨㄢˋ', '都': 'ㄉㄡ', '啦': 'ㄌㄚ˙',
+      '像': 'ㄒㄧㄤˋ', '開': 'ㄎㄞ', '感': 'ㄍㄢˇ', '冒': 'ㄇㄠˋ', '受': 'ㄕㄡˋ',
+      '乖': 'ㄍㄨㄞ', '穩': 'ㄨㄣˇ', '配': 'ㄆㄟˋ', '早': 'ㄗㄠˇ', '起': 'ㄑㄧˇ',
+      '答': 'ㄉㄚˊ', '對': 'ㄉㄨㄟˋ', '哎': 'ㄞ', '呀': 'ㄧㄚ', '這': 'ㄓㄜˋ',
+      '樣': 'ㄧㄤˋ', '冷': 'ㄌㄥˇ', '到': 'ㄉㄠˋ', '管': 'ㄍㄨㄢˇ', '收': 'ㄕㄡ',
+      '縮': 'ㄙㄨㄛ', '讓': 'ㄖㄤˋ', '聽': 'ㄊㄧㄥ', '話': 'ㄏㄨㄚˋ', '又': 'ㄧㄡˋ',
+      '超': 'ㄔㄠ', '厲': 'ㄌㄧˋ', '害': 'ㄏㄞˋ', '差': 'ㄔㄚ', '成': 'ㄔㄥˊ',
+      '功': 'ㄍㄨㄥ', '順': 'ㄕㄨㄣˋ', '序': 'ㄒㄩˋ', '做': 'ㄗㄨㄛˋ', '我': 'ㄨㄛˇ',
+      '們': 'ㄇㄣ˙', '試': 'ㄕˋ', '步': 'ㄅㄨˋ', '接': 'ㄐㄧㄝ', '問': 'ㄨㄣˋ',
+      '題': 'ㄊㄧˊ', '簡': 'ㄐㄧㄢˇ', '單': 'ㄉㄢ', '法': 'ㄈㄚˇ', '非': 'ㄈㄟ',
+      '常': 'ㄔㄤˊ', '支': 'ㄓ', '過': 'ㄍㄨㄛˋ', '程': 'ㄔㄥˊ', '出': 'ㄔㄨ',
+      '現': 'ㄒㄧㄢˋ', '只': 'ㄓˇ', '剩': 'ㄕㄥˋ', '助': 'ㄓㄨˋ'
+    };
+
+    // 遊戲全局狀態
+    const gameState = {
+      userMode: 'adult', // 'kid' (小朋友注音插畫版) | 'adult' (成人完整衛教版)
+      fontScale: 'normal', // 'normal' (100%) | 'large' (116%) | 'xlarge' (130% 高齡特大)
+      bgmEnabled: true,
+      bgmStarted: false,
+      voiceEnabled: true,
+      speechUnlocked: false,
+      lastVoiceText: '',
+      cutsceneIndex: 0,
+      selectedOrder: [],
+      shuffledCards: [],
+      levels: {
+        doctor: 0,
+        bp_monitor: 0,
+        low_salt: 0,
+        coat: 0,
+        pills: 0,
+        heart: 0
+      },
+      sysBP: 180,
+      diaBP: 120,
+      pendingCardId: null,
+      activeStageCardId: null,
+      isCollapsed: true,
+      hasCoat: false,
+      comboCount: 0,
+      triggeredEventIndices: [],
+      currentRandomEvent: null,
+      eventBonusScore: 0,
+      eventPenaltyScore: 0
+    };
+
+    // =========================================================================
+    // 1.5 小朋友模式專用注音轉換函式（獨立字框垂直置中，避免注音擠壓）
+    // =========================================================================
+    function toKidRuby(text) {
+      if (!text) return '';
+      return Array.from(String(text)).map(ch => {
+        if (ch === ' ') {
+          return '<span class="zhuyin-punct">&nbsp;</span>';
+        }
+        const bopomofo = BOPOMOFO_MAP[ch];
+        if (bopomofo) {
+          return `<span class="zhuyin-word">${ch}<rt>${bopomofo}</rt></span>`;
+        }
+        return `<span class="zhuyin-punct">${ch}</span>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 2. 升級版 60 歲高血壓 Q 版阿伯向量插畫系統（花白頭髮、銀框眼鏡、豐富表情）
+    // =========================================================================
+    const UncleArt = {
+      renderHead(mood = 'normal', hasHat = false) {
+        let eyesSVG = `
+          <g class="anim-blink">
+            <circle cx="31" cy="38" r="3" fill="#1e293b" />
+            <circle cx="49" cy="38" r="3" fill="#1e293b" />
+            <circle cx="32" cy="37" r="1" fill="#ffffff" />
+            <circle cx="50" cy="37" r="1" fill="#ffffff" />
+          </g>
+        `;
+        let mouthSVG = `<path d="M35 50 Q40 54 45 50" stroke="#9f1239" stroke-width="2.5" fill="none" stroke-linecap="round" />`;
+        let extraFace = '';
+
+        if (mood === 'happy') {
+          eyesSVG = `
+            <path d="M27 38 Q31 33 35 38" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <path d="M45 38 Q49 33 53 38" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round" />
+          `;
+          mouthSVG = `<path d="M33 48 Q40 57 47 48 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2" />`;
+        } else if (mood === 'dizzy' || mood === 'sweat') {
+          eyesSVG = `
+            <path d="M27 35 L35 41 M35 35 L27 41" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M45 35 L53 41 M53 35 L45 41" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+          `;
+          mouthSVG = `<path d="M34 52 Q40 46 46 52" stroke="#9f123c" stroke-width="2.5" fill="none" stroke-linecap="round" />`;
+          extraFace = `<circle cx="40" cy="38" r="24" fill="#fca5a5" opacity="0.28" />`;
+        } else if (mood === 'collapsed') {
+          eyesSVG = `
+            <path d="M27 39 Q31 43 35 39" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M45 39 Q49 43 53 39" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          `;
+          mouthSVG = `<ellipse cx="40" cy="51" rx="4" ry="3" fill="#9f1239" />`;
+        }
+
+        const hatSVG = hasHat ? `
+          <path d="M14 25 C16 4, 64 4, 66 25 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+          <rect x="12" y="21" width="56" height="8" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+          <circle cx="40" cy="5" r="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+        ` : `
+          <!-- 花白頭髮與鬢角（展現60歲長輩親切特徵） -->
+          <path d="M14 32 C12 10, 68 10, 66 32 C58 20, 22 20, 14 32 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8" />
+          <path d="M26 15 Q40 9 54 15" stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <rect x="13" y="28" width="5" height="12" rx="2.5" fill="#94a3b8" />
+          <rect x="62" y="28" width="5" height="12" rx="2.5" fill="#94a3b8" />
+        `;
+
+        return `
+          <g>
+            <!-- 耳朵 -->
+            <circle cx="14" cy="40" r="5.5" fill="#fdba74" />
+            <circle cx="66" cy="40" r="5.5" fill="#fdba74" />
+            <!-- 圓潤Q版臉龐 -->
+            <circle cx="40" cy="38" r="25" fill="#fed7aa" stroke="#fdba74" stroke-width="1.8" />
+            ${extraFace}
+            <!-- 花白慈祥濃眉 -->
+            <path d="M25 31 Q31 28 36 31" stroke="#64748b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M44 31 Q49 28 55 31" stroke="#64748b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <!-- 紅潤臉頰 -->
+            <ellipse cx="24" cy="44" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.65" />
+            <ellipse cx="56" cy="44" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.65" />
+            ${eyesSVG}
+            <!-- 銀框老花眼鏡 -->
+            <rect x="22" y="32" width="16" height="12" rx="4" fill="#e0f2fe" fill-opacity="0.22" stroke="#64748b" stroke-width="2" />
+            <rect x="42" y="32" width="16" height="12" rx="4" fill="#e0f2fe" fill-opacity="0.22" stroke="#64748b" stroke-width="2" />
+            <line x1="38" y1="37" x2="42" y2="37" stroke="#64748b" stroke-width="2" />
+            ${mouthSVG}
+            ${hatSVG}
+          </g>
+        `;
+      },
+
+      renderStanding({ mood = 'normal', isWarm = false, isEnergetic = false, isWaving = false } = {}) {
+        const coatFill = isWarm ? '#dc2626' : '#2563eb';
+        const coatStroke = isWarm ? '#991b1b' : '#1d4ed8';
+
+        let armsSVG = '';
+        if (isEnergetic) {
+          // 雙手叉腰充滿活力
+          armsSVG = `
+            <path d="M18 72 L4 88 L18 104" stroke="${coatFill}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M62 72 L76 88 L62 104" stroke="${coatFill}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="104" r="5.5" fill="#fed7aa" />
+            <circle cx="62" cy="104" r="5.5" fill="#fed7aa" />
+          `;
+        } else if (isWaving) {
+          armsSVG = `
+            <rect x="5" y="72" width="13" height="36" rx="6.5" transform="rotate(14 5 72)" fill="${coatFill}" />
+            <circle cx="9" cy="108" r="5.5" fill="#fed7aa" />
+            <path d="M62 74 Q78 58 74 42" stroke="${coatFill}" stroke-width="12" fill="none" stroke-linecap="round" />
+            <circle cx="74" cy="40" r="6" fill="#fed7aa" />
+          `;
+        } else {
+          armsSVG = `
+            <rect x="5" y="72" width="13" height="38" rx="6.5" transform="rotate(10 5 72)" fill="${coatFill}" />
+            <rect x="62" y="72" width="13" height="38" rx="6.5" transform="rotate(-10 62 72)" fill="${coatFill}" />
+            <circle cx="9" cy="110" r="6" fill="${isWarm ? '#f59e0b' : '#fed7aa'}" />
+            <circle cx="71" cy="110" r="6" fill="${isWarm ? '#f59e0b' : '#fed7aa'}" />
+          `;
+        }
+
+        const scarfSVG = isWarm ? `
+          <rect x="20" y="60" width="40" height="12" rx="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.8" />
+          <rect x="44" y="68" width="11" height="26" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.8" />
+          <circle cx="40" cy="84" r="3" fill="#fef08a" />
+          <circle cx="40" cy="98" r="3" fill="#fef08a" />
+          <circle cx="40" cy="112" r="3" fill="#fef08a" />
+        ` : `
+          <path d="M30 64 L40 78 L50 64 Z" fill="#ffffff" />
+        `;
+
+        return `
+          <g>
+            <!-- 雙腳與鞋子 -->
+            <rect x="22" y="122" width="14" height="34" rx="6" fill="#334155" />
+            <rect x="44" y="122" width="14" height="34" rx="6" fill="#334155" />
+            <ellipse cx="27" cy="157" rx="10" ry="5" fill="#1e293b" />
+            <ellipse cx="53" cy="157" rx="10" ry="5" fill="#1e293b" />
+            ${armsSVG}
+            <!-- 身體軀幹 -->
+            <rect x="16" y="64" width="48" height="62" rx="20" fill="${coatFill}" stroke="${coatStroke}" stroke-width="2" class="anim-breathe" />
+            ${scarfSVG}
+            <!-- 頭部 -->
+            <g transform="translate(0, 2)">
+              ${this.renderHead(mood, isWarm)}
+            </g>
+          </g>
+        `;
+      },
+
+      renderCollapsed(hasCoat = false) {
+        return `
+          <g>
+            <!-- 倒地暈眩星星 -->
+            <text x="16" y="-12" font-size="18" class="anim-dizzy">💫</text>
+            <text x="48" y="-18" font-size="15" class="anim-pulse">⚡</text>
+            <!-- 橫躺的Q版阿伯 -->
+            <g transform="translate(88, 52) rotate(-86)">
+              ${this.renderStanding({ mood: 'collapsed', isWarm: hasCoat })}
+            </g>
+          </g>
+        `;
+      }
+    };
+
+    // =========================================================================
+    // 3. 六張治療及照護卡片資料庫 + 突發情境狀況資料庫
+    // =========================================================================
+    const CARDS_DATA = [
+      {
+        id: 'doctor',
+        icon: '👨‍⚕️',
+        name: '醫生小人',
+        kidName: '醫生小人',
+        popupTitle: '醫生小人 • 緊急藥物治療',
+        kidPopupTitle: '醫生小人',
+        popupDesc: '給予藥物治療',
+        kidPopupDesc: '給予藥物治療，幫阿伯打點滴降血壓。',
+        actionDesc: '醫生小人緊急為高血壓倒地的阿伯打點滴降壓',
+        kidActionDesc: '醫生小人幫倒地的阿伯打點滴',
+        stageNarration: '醫生小人趕到現場給予藥物治療，正在為阿伯打點滴穩定血壓！',
+        kidStageNarration: '醫生小人趕快幫阿伯打點滴降血壓，阿伯好多了！',
+        voiceText: '醫生小人：給予藥物治療。醫生小人緊急為高血壓倒地的阿伯打點滴降壓。',
+        kidVoiceText: '醫生小人：幫阿伯打點滴降血壓，阿伯就不會頭暈囉！',
+        renderCardIllus: () => `
+          <svg viewBox="0 0 220 96" class="w-full h-24">
+            <rect x="34" y="14" width="4" height="72" fill="#64748b" />
+            <rect x="44" y="18" width="16" height="28" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+            <circle cx="52" cy="52" r="2.5" fill="#0284c7" class="anim-drip" />
+            <text x="115" y="58" font-size="42" text-anchor="middle">👨‍⚕️</text>
+            <text x="168" y="54" font-size="26" text-anchor="middle">💉</text>
+          </svg>
+        `
+      },
+      {
+        id: 'bp_monitor',
+        icon: '🩺',
+        name: '上臂臂帶式電子血壓計',
+        kidName: '電子血壓計',
+        popupTitle: '上臂臂帶式電子血壓計 • 居家監測',
+        kidPopupTitle: '上臂電子血壓計',
+        popupDesc: '每天早晚各測量一次血壓並記錄，注意測量時手臂擺放與心臟同高',
+        kidPopupDesc: '每天早晚量一次血壓並記錄，手臂放在桌子和心臟一樣高。',
+        actionDesc: '阿伯坐在椅子上，手臂放在小桌子上與心臟同高，綁上Q版血壓機測量',
+        kidActionDesc: '阿伯坐著把手臂放在小桌子上量血壓',
+        stageNarration: '阿伯坐姿端正，將手臂放在小桌子上與心臟同高，用上臂臂帶式電子血壓計早晚記錄血壓！',
+        kidStageNarration: '阿伯坐著把手臂放在小桌子上，和心臟一樣高量血壓！',
+        voiceText: '上臂臂帶式電子血壓計：每天早晚各測量一次血壓並記錄，注意測量時手臂擺放與心臟同高。',
+        kidVoiceText: '電子血壓計：每天早晚量一次血壓並記錄，手臂要放在桌子和心臟一樣高喔！',
+        renderCardIllus: () => `
+          <svg viewBox="0 0 220 96" class="w-full h-24">
+            <rect x="36" y="56" width="64" height="8" rx="3" fill="#d97706" />
+            <rect x="44" y="64" width="6" height="26" fill="#b45309" />
+            <rect x="86" y="64" width="6" height="26" fill="#b45309" />
+            <rect x="46" y="26" width="34" height="30" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <rect x="51" y="31" width="24" height="14" rx="3" fill="#bae6fd" />
+            <line x1="30" y1="48" x2="185" y2="48" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="148" y="42" font-size="11" font-weight="900" fill="#be185d" text-anchor="middle">❤️ 與心臟同高</text>
+            <text x="148" y="68" font-size="11" font-weight="900" fill="#0369a1" text-anchor="middle">早晚各量1次並記錄</text>
+          </svg>
+        `
+      },
+      {
+        id: 'low_salt',
+        icon: '🥦',
+        name: '低鹽飲食',
+        kidName: '低鹽飲食',
+        popupTitle: '低鹽飲食 • 減鈉護血管',
+        kidPopupTitle: '低鹽飲食',
+        popupDesc: '禁食高鈉食物，例如乳酪、燻雞、香腸、肉醬、醬菜、罐頭食品等',
+        kidPopupDesc: '不吃太鹹的食物（像香腸、醬菜、罐頭），改吃清淡蔬菜。',
+        actionDesc: '阿伯改吃水煮清淡口味的蔬菜，遠離高鈉加工食品',
+        kidActionDesc: '阿伯開心地吃水煮清淡蔬菜',
+        stageNarration: '阿伯改吃水煮清淡口味的蔬菜，遠離香腸、醬菜、罐頭等高鈉食物！',
+        kidStageNarration: '阿伯在吃水煮清淡口味的蔬菜，不吃太鹹的食物！',
+        voiceText: '低鹽飲食：禁食高鈉食物，例如乳酪、燻雞、香腸、肉醬、醬菜、罐頭食品等。',
+        kidVoiceText: '低鹽飲食：不吃太鹹的食物，像是香腸、醬菜和罐頭，改吃清淡的水煮蔬菜！',
+        renderCardIllus: () => `
+          <svg viewBox="0 0 220 96" class="w-full h-24">
+            <text x="58" y="56" font-size="38" text-anchor="middle">🥦</text>
+            <text x="110" y="56" font-size="34" text-anchor="middle">🥬</text>
+            <g transform="translate(162, 46)">
+              <text x="0" y="10" font-size="30" text-anchor="middle">🌭</text>
+              <circle cx="0" cy="0" r="22" fill="none" stroke="#ef4444" stroke-width="3.5" />
+              <line x1="-15" y1="-15" x2="15" y2="15" stroke="#ef4444" stroke-width="3.5" />
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 'coat',
+        icon: '🧥',
+        name: '大衣',
+        kidName: '保暖大衣',
+        popupTitle: '大衣 • 冬季防寒保暖',
+        kidPopupTitle: '保暖大衣',
+        popupDesc: '冬天應適當保暖，外出時應戴帽子、手套，避免血管較劇烈收縮',
+        kidPopupDesc: '冬天出門要穿大衣、戴帽子和手套，身體暖呼呼才不會受寒。',
+        actionDesc: '阿伯穿上大衣、戴好帽子手套，在吹風與雪花中依然感到很溫暖',
+        kidActionDesc: '阿伯穿上大衣戴帽子手套，在雪花中很溫暖',
+        stageNarration: '寒風與雪花吹來，阿伯穿上保暖大衣並戴上帽子手套，身體暖呼呼、血管不劇烈收縮！',
+        kidStageNarration: '阿伯穿上大衣戴帽子手套，旁邊有雪花吹風但很溫暖！',
+        voiceText: '大衣：冬天應適當保暖，外出時應戴帽子、手套，避免血管較劇烈收縮。',
+        kidVoiceText: '保暖大衣：冬天出門要穿大衣、戴帽子和手套，身體暖呼呼才不會受寒喔！',
+        renderCardIllus: () => `
+          <svg viewBox="0 0 220 96" class="w-full h-24">
+            <text x="45" y="54" font-size="32" text-anchor="middle">❄️</text>
+            <text x="110" y="58" font-size="42" text-anchor="middle">🧥</text>
+            <text x="168" y="46" font-size="26" text-anchor="middle">🧢</text>
+            <text x="168" y="76" font-size="24" text-anchor="middle">🧤</text>
+          </svg>
+        `
+      },
+      {
+        id: 'pills',
+        icon: '💊',
+        name: '藥丸',
+        kidName: '按時吃藥',
+        popupTitle: '藥丸 • 規律服藥控壓',
+        kidPopupTitle: '按時吃藥',
+        popupDesc: '定期回診，按時服藥，維持血壓穩定性',
+        kidPopupDesc: '定期回醫院看醫生，每天按時吃藥，血壓才會穩穩的。',
+        actionDesc: '阿伯配溫開水按時吃藥並定期回診，維持血壓穩定',
+        kidActionDesc: '阿伯配開水乖乖按時吃藥',
+        stageNarration: '阿伯定期回診並按時服藥，不隨意停藥，讓血壓維持平穩！',
+        kidStageNarration: '阿伯乖乖按時吃藥、定期回診，血壓更穩定！',
+        voiceText: '藥丸：定期回診，按時服藥，維持血壓穩定性。',
+        kidVoiceText: '按時吃藥：定期回醫院看醫生，每天按時吃藥，血壓才會穩穩的！',
+        renderCardIllus: () => `
+          <svg viewBox="0 0 220 96" class="w-full h-24">
+            <text x="72" y="58" font-size="40" text-anchor="middle">💊</text>
+            <text x="145" y="56" font-size="34" text-anchor="middle">🏥</text>
+            <text x="110" y="84" font-size="11" font-weight="900" fill="#0369a1" text-anchor="middle">定期回診 • 按時服藥</text>
+          </svg>
+        `
+      },
+      {
+        id: 'heart',
+        icon: '❤️',
+        name: '愛心',
+        kidName: '開心愛心',
+        popupTitle: '愛心 • 心情放鬆規律生活',
+        kidPopupTitle: '開心愛心',
+        popupDesc: '心情放鬆、保持情緒穩定、規律生活、不熬夜',
+        kidPopupDesc: '保持心情放鬆、不生氣、早睡早起不熬夜，身體最有活力。',
+        actionDesc: '在溫暖陽光下，阿伯雙手叉腰充滿活力、心情開朗放鬆',
+        kidActionDesc: '在太陽公公下，阿伯雙手叉腰充滿活力',
+        stageNarration: '陽光灑落！阿伯保持心情放鬆、情緒穩定與規律作息不熬夜，雙手叉腰充滿活力！',
+        kidStageNarration: '太陽出來了！阿伯雙手叉腰充滿活力，心情好放鬆！',
+        voiceText: '愛心：心情放鬆、保持情緒穩定、規律生活、不熬夜。',
+        kidVoiceText: '開心愛心：保持心情放鬆、不生氣、早睡早起不熬夜，身體最有活力！',
+        renderCardIllus: () => `
+          <svg viewBox="0 0 220 96" class="w-full h-24">
+            <text x="65" y="58" font-size="40" text-anchor="middle">❤️</text>
+            <text x="152" y="58" font-size="40" text-anchor="middle">☀️</text>
+            <text x="110" y="84" font-size="11" font-weight="900" fill="#be123c" text-anchor="middle">情緒穩定 • 規律生活不熬夜</text>
+          </svg>
+        `
+      }
+    ];
+
+    const RANDOM_EVENTS = [
+      {
+        relatedCard: 'coat',
+        title: '突發狀況：寒流突然來襲！',
+        kidTitle: '寒流來了怎麼辦？',
+        desc: '氣象局發布低溫特報，窗外冷風呼呼吹，阿伯正準備出門散步，這時該怎麼做？',
+        kidDesc: '外面冷風吹好冷，阿伯想出門散步，該怎麼辦呢？',
+        optA: '穿上保暖大衣、戴好帽子與手套再出門，避免血管劇烈收縮',
+        kidOptA: '穿大衣、戴帽子和手套再出門',
+        optB: '覺得身體熱熱的，穿短袖直接跑出門吹冷風',
+        kidOptB: '穿短袖直接跑出門吹冷風',
+        goodFeedback: '太棒了！做好保暖戴帽子手套，避免冷空氣造成血管劇烈收縮！',
+        kidGoodFeedback: '答對了！穿大衣戴帽子手套，阿伯身體暖呼呼！',
+        badFeedback: '糟糕！冷風刺激血管劇烈收縮，血壓又突然升高了！',
+        kidRetryHint: '哎呀！穿短袖吹冷風會冷到血管收縮喔，再選一次看看！',
+        voiceText: '突發狀況！寒流突然來襲，阿伯想出門散步，該穿大衣戴帽子手套，還是穿短袖直接出門呢？',
+        renderIllus: () => `<svg viewBox="0 0 200 84" class="w-full h-20"><text x="65" y="54" font-size="38" text-anchor="middle">🌬️</text><text x="135" y="54" font-size="38" text-anchor="middle">❄️</text></svg>`
+      },
+      {
+        relatedCard: 'low_salt',
+        title: '突發狀況：親友聚餐高鈉美食誘惑！',
+        kidTitle: '聚餐看到好鹹的食物！',
+        desc: '桌上擺滿了香腸、燻雞、乳酪與醬菜罐頭，阿伯忍不住想夾來吃，應該怎麼選擇？',
+        kidDesc: '桌上有很多香腸和醬菜，阿伯該怎麼吃呢？',
+        optA: '禁食高鈉加工食品，改吃水煮清淡口味的蔬菜',
+        kidOptA: '不吃香腸醬菜，改吃水煮清淡蔬菜',
+        optB: '難得聚餐沒關係，大口吃香腸配醬菜和罐頭',
+        kidOptB: '全部香腸和醬菜都大口吃掉',
+        goodFeedback: '選擇正確！避開高鈉食物改吃水煮清淡蔬菜，血管更健康！',
+        kidGoodFeedback: '答對了！吃清淡蔬菜不吃太鹹，血管好開心！',
+        badFeedback: '攝取過多鈉離子造成水分滯留，血壓立刻往上飆升！',
+        kidRetryHint: '哎呀！香腸和醬菜太鹹了，會讓血壓變高喔，再選一次看看！',
+        voiceText: '突發狀況！親友聚餐看到香腸、燻雞與醬菜，該改吃水煮清淡蔬菜，還是大口吃高鈉食物呢？',
+        renderIllus: () => `<svg viewBox="0 0 200 84" class="w-full h-20"><text x="65" y="54" font-size="36" text-anchor="middle">🌭</text><text x="135" y="54" font-size="36" text-anchor="middle">🥦</text></svg>`
+      },
+      {
+        relatedCard: 'pills',
+        title: '突發狀況：覺得沒症狀想自行停藥！',
+        kidTitle: '阿伯想自己停掉藥丸！',
+        desc: '阿伯覺得今天頭不痛也不暈了，問說：「我是不是可以自己把降血壓藥停掉？」',
+        kidDesc: '阿伯覺得身體不痛了，可以自己把藥停掉嗎？',
+        optA: '不可以！高血壓需定期回診、按時服藥才能維持血壓穩定',
+        kidOptA: '不可以！要定期回診、按時吃藥',
+        optB: '既然沒有不舒服，就把藥全部停掉不用吃了',
+        kidOptB: '不舒服沒有了，把藥全部停掉',
+        goodFeedback: '完全正確！按時服藥與定期回診是穩定血壓的關鍵！',
+        kidGoodFeedback: '答對了！按時吃藥和看醫生，血壓才會穩穩的！',
+        badFeedback: '擅自停藥會引發反彈性高血壓，非常危險！',
+        kidRetryHint: '哎呀！自己停藥很危險喔，要聽醫生的話再選一次看看！',
+        voiceText: '突發狀況！阿伯覺得身體沒症狀想自己停藥，應該按時服藥定期回診，還是把藥全部停掉呢？',
+        renderIllus: () => `<svg viewBox="0 0 200 84" class="w-full h-20"><text x="65" y="54" font-size="36" text-anchor="middle">💊</text><text x="135" y="54" font-size="36" text-anchor="middle">❓</text></svg>`
+      },
+      {
+        relatedCard: 'heart',
+        title: '突發狀況：深夜看球賽熬夜又激動！',
+        kidTitle: '半夜看電視好激動！',
+        desc: '已經半夜兩點了，阿伯還在熬夜看緊張的球賽，情緒激動大喊，這時應該怎麼做？',
+        kidDesc: '已經半夜兩點了，阿伯還在熬夜看球賽大喊，該怎麼辦？',
+        optA: '關掉電視深呼吸，保持情緒穩定、規律作息不熬夜',
+        kidOptA: '關掉電視去睡覺，心情放鬆不熬夜',
+        optB: '繼續熬夜看到天亮，跟著比賽大吼大叫',
+        kidOptB: '繼續熬夜不睡覺，大吼大叫',
+        goodFeedback: '太棒了！規律生活不熬夜、心情放鬆，血壓維持平穩！',
+        kidGoodFeedback: '答對了！早睡早起不熬夜、心情放鬆最健康！',
+        badFeedback: '熬夜加上情緒激動讓交感神經興奮，血壓又飆高了！',
+        kidRetryHint: '哎呀！熬夜又大喊會讓心跳太快喔，再選一次看看！',
+        voiceText: '突發狀況！半夜兩點阿伯還在熬夜看球賽情緒激動，應該關掉電視放鬆睡覺，還是繼續熬夜呢？',
+        renderIllus: () => `<svg viewBox="0 0 200 84" class="w-full h-20"><text x="65" y="54" font-size="36" text-anchor="middle">📺</text><text x="135" y="54" font-size="36" text-anchor="middle">😴</text></svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 4. 輕鬆背景音樂 (Tone.js) 與 AI 語音敘述系統 (調柔背景音樂音量不干擾語音)
+    // =========================================================================
+    const SoundEngine = {
+      padSynth: null,
+      melodySynth: null,
+      sfxSynth: null,
+      bgmLoop: null,
+      stepIndex: 0,
+
+      // 輕鬆治癒系循環和弦與柔和旋律（C大調暖心進行：Cmaj7 -> Am7 -> Fmaj7 -> G6）
+      chords: [
+        ['C4', 'E4', 'G4', 'B4'],
+        ['A3', 'C4', 'E4', 'G4'],
+        ['F3', 'A3', 'C4', 'E4'],
+        ['G3', 'B3', 'D4', 'E4']
+      ],
+      melodyNotes: [
+        'E5', null, 'G5', 'A5',
+        'G5', null, 'E5', 'D5',
+        'C5', 'D5', 'E5', null,
+        'D5', null, 'B4', 'G4'
+      ],
+
+      async init() {
+        if (this.padSynth || typeof Tone === 'undefined') return;
+        try {
+          await Tone.start();
+
+          // 溫暖柔和電鋼琴和弦層（輕柔背景音量 -28 dB）
+          this.padSynth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.35, decay: 0.4, sustain: 0.45, release: 1.4 }
+          }).toDestination();
+          this.padSynth.volume.value = -28;
+
+          // 清脆療癒馬林巴琴主旋律層（輕柔背景音量 -26 dB）
+          this.melodySynth = new Tone.Synth({
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.03, decay: 0.25, sustain: 0.1, release: 0.8 }
+          }).toDestination();
+          this.melodySynth.volume.value = -26;
+
+          // 互動提示音效合成器（溫和不刺耳 -15 dB）
+          this.sfxSynth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.18, sustain: 0.05, release: 0.35 }
+          }).toDestination();
+          this.sfxSynth.volume.value = -15;
+
+          // 每拍 0.55 秒的輕鬆慢板循環
+          this.bgmLoop = new Tone.Loop((time) => {
+            if (!gameState.bgmEnabled) return;
+            const idx = this.stepIndex % 16;
+            if (idx % 4 === 0) {
+              const chord = this.chords[Math.floor(idx / 4)];
+              this.padSynth.triggerAttackRelease(chord, '1.8s', time);
+            }
+            const note = this.melodyNotes[idx];
+            if (note) {
+              this.melodySynth.triggerAttackRelease(note, '0.35s', time);
+            }
+            this.stepIndex++;
+          }, 0.55);
+
+          Tone.Transport.start();
+          this.bgmLoop.start(0);
+          gameState.bgmStarted = true;
+        } catch (e) {
+          // 忽略瀏覽器音訊初始化限制
+        }
+      },
+
+      async ensurePlaying() {
+        if (!gameState.bgmEnabled) return;
+        if (!this.padSynth) {
+          await this.init();
+        } else if (typeof Tone !== 'undefined' && Tone.context && Tone.context.state !== 'running') {
+          await Tone.start();
+        }
+      },
+
+      // AI 語音講話時自動降低背景音樂音量（Auto-Ducking），講完平滑恢復
+      duckForVoice(isSpeaking) {
+        if (!this.padSynth || !this.melodySynth) return;
+        try {
+          const targetPad = isSpeaking ? -38 : -28;
+          const targetMel = isSpeaking ? -36 : -26;
+          this.padSynth.volume.rampTo(targetPad, 0.25);
+          this.melodySynth.volume.rampTo(targetMel, 0.25);
+        } catch (e) {}
+      },
+
+      playSFX(type) {
+        if (!gameState.bgmEnabled && type !== 'click') return;
+        if (!this.sfxSynth) {
+          this.init().then(() => this._triggerSFX(type));
+          return;
+        }
+        this._triggerSFX(type);
+      },
+
+      _triggerSFX(type) {
+        if (!this.sfxSynth || typeof Tone === 'undefined') return;
+        try {
+          const now = Tone.now();
+          if (type === 'click') {
+            this.sfxSynth.triggerAttackRelease(['C5', 'E5'], '0.12s', now);
+          } else if (type === 'evolve') {
+            this.sfxSynth.triggerAttackRelease('C5', '0.12s', now);
+            this.sfxSynth.triggerAttackRelease('E5', '0.12s', now + 0.09);
+            this.sfxSynth.triggerAttackRelease('G5', '0.22s', now + 0.18);
+          } else if (type === 'event') {
+            this.sfxSynth.triggerAttackRelease('A4', '0.14s', now);
+            this.sfxSynth.triggerAttackRelease('D5', '0.22s', now + 0.13);
+          } else if (type === 'good') {
+            this.sfxSynth.triggerAttackRelease(['E5', 'G5', 'C6'], '0.3s', now);
+          } else if (type === 'bad') {
+            this.sfxSynth.triggerAttackRelease(['F4', 'Ab4'], '0.35s', now);
+          } else if (type === 'win') {
+            this.sfxSynth.triggerAttackRelease('C5', '0.15s', now);
+            this.sfxSynth.triggerAttackRelease('E5', '0.15s', now + 0.12);
+            this.sfxSynth.triggerAttackRelease('G5', '0.15s', now + 0.24);
+            this.sfxSynth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '0.6s', now + 0.36);
+          }
+        } catch (e) {}
+      }
+    };
+
+    function toggleBGM() {
+      gameState.bgmEnabled = !gameState.bgmEnabled;
+      const iconEl = document.getElementById('bgm-icon');
+      const labelEl = document.getElementById('bgm-label');
+      if (gameState.bgmEnabled) {
+        iconEl.textContent = '🎵';
+        labelEl.textContent = '音樂:開';
+        SoundEngine.ensurePlaying();
+        SoundEngine.playSFX('click');
+      } else {
+        iconEl.textContent = '🔇';
+        labelEl.textContent = '音樂:關';
+      }
+    }
+
+    // 在使用者第一次點擊頁面任何按鈕時，同步解鎖瀏覽器語音與音訊引擎
+    function unlockAudioAndSpeech() {
+      SoundEngine.ensurePlaying();
+      if ('speechSynthesis' in window && !gameState.speechUnlocked) {
+        try {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.resume();
+          const primer = new SpeechSynthesisUtterance('');
+          primer.volume = 0;
+          window.speechSynthesis.speak(primer);
+          gameState.speechUnlocked = true;
+        } catch (e) {}
+      }
+    }
+
+    document.addEventListener('pointerdown', unlockAudioAndSpeech, { once: true });
+
+    let speechTimer = null;
+
+    function updateVoiceButtonState(isSpeaking) {
+      const btn = document.getElementById('btn-voice-toggle');
+      const labelEl = document.getElementById('voice-label');
+      if (!btn || !labelEl) return;
+      if (!gameState.voiceEnabled) {
+        btn.classList.remove('ring-2', 'ring-amber-300', 'animate-pulse');
+        labelEl.textContent = 'AI語音:關';
+        return;
+      }
+      if (isSpeaking) {
+        btn.classList.add('ring-2', 'ring-amber-300', 'animate-pulse');
+        labelEl.textContent = '朗讀中...';
+      } else {
+        btn.classList.remove('ring-2', 'ring-amber-300', 'animate-pulse');
+        labelEl.textContent = 'AI語音:開';
+      }
+    }
+
+    function speakText(text) {
+      if (!text) return;
+      gameState.lastVoiceText = text;
+      if (!gameState.voiceEnabled || !('speechSynthesis' in window)) return;
+
+      try {
+        if (speechTimer) clearTimeout(speechTimer);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
+
+        // 延遲 70ms 避開 Chromium 瀏覽器 cancel() 後立刻 speak() 導致無聲的已知問題
+        speechTimer = setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'zh-TW';
+          utter.volume = 1.0;
+          utter.rate = gameState.userMode === 'kid' ? 0.94 : 1.02;
+          utter.pitch = gameState.userMode === 'kid' ? 1.1 : 1.0;
+
+          const voices = window.speechSynthesis.getVoices();
+          const zhVoice =
+            voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+            voices.find(v => /Taiwan|Traditional|Mei-Jia|Hanhan/i.test(v.name)) ||
+            voices.find(v => /zh[-_]HK|zh[-_]CN|cmn|Chinese/i.test(v.lang || v.name));
+          if (zhVoice) {
+            utter.voice = zhVoice;
+          }
+
+          utter.onstart = () => {
+            updateVoiceButtonState(true);
+            SoundEngine.duckForVoice(true);
+          };
+          utter.onend = () => {
+            updateVoiceButtonState(false);
+            SoundEngine.duckForVoice(false);
+          };
+          utter.onerror = () => {
+            updateVoiceButtonState(false);
+            SoundEngine.duckForVoice(false);
+          };
+
+          window.speechSynthesis.speak(utter);
+        }, 70);
+      } catch (err) {
+        updateVoiceButtonState(false);
+        SoundEngine.duckForVoice(false);
+      }
+    }
+
+    function toggleVoice() {
+      gameState.voiceEnabled = !gameState.voiceEnabled;
+      const iconEl = document.getElementById('voice-icon');
+      const labelEl = document.getElementById('voice-label');
+      if (gameState.voiceEnabled) {
+        iconEl.textContent = '🔊';
+        labelEl.textContent = 'AI語音:開';
+        unlockAudioAndSpeech();
+        const textToSpeak = gameState.lastVoiceText || 'AI語音導讀已開啟，歡迎遊玩疾病進化論高血壓篇！';
+        speakText(textToSpeak);
+      } else {
+        iconEl.textContent = '🔇';
+        labelEl.textContent = 'AI語音:關';
+        updateVoiceButtonState(false);
+        SoundEngine.duckForVoice(false);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function replayCurrentCutsceneVoice() {
+      unlockAudioAndSpeech();
+      const frame = CUTSCENE_FRAMES[gameState.cutsceneIndex];
+      if (frame) speakText(frame.voiceText);
+    }
+
+    function replayStageVoice() {
+      unlockAudioAndSpeech();
+      if (gameState.lastVoiceText) speakText(gameState.lastVoiceText);
+    }
+
+    function replayCardModalVoice() {
+      unlockAudioAndSpeech();
+      const card = CARDS_DATA.find(c => c.id === gameState.pendingCardId);
+      if (card) {
+        speakText(gameState.userMode === 'kid' ? card.kidVoiceText : card.voiceText);
+      }
+    }
+
+    function replayEventModalVoice() {
+      unlockAudioAndSpeech();
+      if (gameState.currentRandomEvent) speakText(gameState.currentRandomEvent.voiceText);
+    }
+
+    function replayKidHelperVoice() {
+      unlockAudioAndSpeech();
+      const msg = getKidHelperMessage();
+      if (msg) speakText(msg.plain);
+    }
+
+    function replayEndingVoice() {
+      unlockAudioAndSpeech();
+      if (gameState.lastVoiceText) speakText(gameState.lastVoiceText);
+    }
+
+    // =========================================================================
+    // 5. 隨機洗牌演算法（確保每局卡片排列位置都打亂，杜絕從左到右盲點通關）
+    // =========================================================================
+    const WINNING_SEQUENCE = ['doctor', 'pills', 'bp_monitor', 'low_salt', 'coat', 'heart'];
+
+    function generateShuffledCards() {
+      let arr = [...CARDS_DATA];
+      let isSameAsWin = true;
+      let attempts = 0;
+
+      while (isSameAsWin && attempts < 15) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        isSameAsWin = arr.every((c, idx) => c.id === WINNING_SEQUENCE[idx]);
+        attempts++;
+      }
+      return arr;
+    }
+
+    // =========================================================================
+    // 6. 使用者分流模式切換（小朋友注音插畫版 vs 成人完整衛教版）
+    // =========================================================================
+    function renderTitleHeroIllustration() {
+      const container = document.getElementById('title-hero-illus');
+      if (!container) return;
+      container.innerHTML = `
+        <svg viewBox="0 0 360 182" class="w-full h-36 sm:h-44 mx-auto">
+          <circle cx="314" cy="36" r="20" fill="#fde047" class="anim-pulse" />
+          <path d="M42 42 Q52 27 67 35 Q82 25 95 37 Q109 39 105 52 L39 52 Q32 45 42 42 Z" fill="#ffffff" opacity="0.88" />
+          <ellipse cx="180" cy="164" rx="148" ry="14" fill="#bbf7d0" />
+          <!-- 升級版Q版60歲阿伯（花白頭髮、銀框眼鏡、親切揮手） -->
+          <g class="anim-float" transform="translate(146, 22) scale(0.76)">
+            ${UncleArt.renderStanding({ mood: 'happy', isWaving: true })}
+          </g>
+          <!-- 漂浮六大元素小圖示 -->
+          <g transform="translate(34, 86)" class="anim-float">
+            <rect x="0" y="0" width="38" height="38" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+            <text x="19" y="26" font-size="20" text-anchor="middle">👨‍⚕️</text>
+          </g>
+          <g transform="translate(84, 114)" class="anim-float">
+            <rect x="0" y="0" width="38" height="38" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+            <text x="19" y="26" font-size="20" text-anchor="middle">🩺</text>
+          </g>
+          <g transform="translate(238, 114)" class="anim-float">
+            <rect x="0" y="0" width="38" height="38" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="2" />
+            <text x="19" y="26" font-size="20" text-anchor="middle">🥦</text>
+          </g>
+          <g transform="translate(288, 86)" class="anim-float">
+            <rect x="0" y="0" width="38" height="38" rx="12" fill="#ffffff" stroke="#fed7aa" stroke-width="2" />
+            <text x="19" y="26" font-size="20" text-anchor="middle">🧥</text>
+          </g>
+          <g transform="translate(74, 48)" class="anim-float">
+            <rect x="0" y="0" width="34" height="34" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="2" />
+            <text x="17" y="23" font-size="17" text-anchor="middle">💊</text>
+          </g>
+          <g transform="translate(252, 48)" class="anim-float">
+            <rect x="0" y="0" width="34" height="34" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="2" />
+            <text x="17" y="23" font-size="17" text-anchor="middle">❤️</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function setUserMode(mode) {
+      gameState.userMode = mode;
+      const isKid = mode === 'kid';
+
+      // 更新頂部按鈕外觀
+      document.getElementById('mode-icon').textContent = isKid ? '👦' : '🧑';
+      document.getElementById('mode-label').textContent = isKid ? '小朋友注音版' : '成人衛教版';
+
+      // 更新首頁模式選擇卡片外觀
+      const kidBtn = document.getElementById('select-mode-kid');
+      const adultBtn = document.getElementById('select-mode-adult');
+      if (isKid) {
+        kidBtn.className = 'p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 shadow-sm transition flex flex-col items-center text-center';
+        adultBtn.className = 'p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-sky-400 transition flex flex-col items-center text-center';
+      } else {
+        adultBtn.className = 'p-2.5 rounded-xl border-2 border-sky-500 bg-sky-50 shadow-sm transition flex flex-col items-center text-center';
+        kidBtn.className = 'p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-amber-400 transition flex flex-col items-center text-center';
+      }
+
+      // 更新首頁標題與說明文字（小朋友模式自動顯示完整注音與精簡短句）
+      document.getElementById('header-title').innerHTML = isKid
+        ? toKidRuby('疾病進化論：高血壓篇')
+        : '疾病進化論：高血壓篇';
+
+      document.getElementById('title-main-heading').innerHTML = isKid
+        ? `${toKidRuby('疾病進化論：')}<span class="text-rose-600">${toKidRuby('高血壓篇')}</span>`
+        : '疾病進化論：<span class="text-rose-600">高血壓篇</span>';
+
+      document.getElementById('title-sub-desc').innerHTML = isKid
+        ? toKidRuby('60歲阿伯運動後血壓變很高倒地了！快點擊六張卡片幫他恢復健康吧！')
+        : '一位平時沒有任何症狀的 60 歲男性，運動後血壓突然飆升至 <strong class="text-rose-600">180/120 mmHg</strong> 並倒地！請透過點擊六張治療與照護卡片的順序，幫助他穩定血壓、重拾健康！';
+
+      document.getElementById('btn-start-label').innerHTML = isKid ? toKidRuby('開始遊戲') : '開始遊戲';
+      document.getElementById('btn-help-label').innerHTML = isKid ? toKidRuby('遊戲解說') : '遊戲解說';
+
+      // 更新遊戲中小朋友小幫手提示橫幅顯示狀態
+      updateKidHelperBanner(false);
+
+      // 若正在遊戲中或動畫中，即時刷新畫面文字與卡片
+      if (!document.getElementById('screen-cutscene').classList.contains('hidden')) {
+        renderCutsceneFrame();
+      }
+      if (!document.getElementById('screen-game').classList.contains('hidden')) {
+        renderCardsGrid();
+        renderEvolutionBars();
+        const instrEl = document.getElementById('cards-instruction-title');
+        instrEl.innerHTML = isKid
+          ? `<span>👇</span> ${toKidRuby('請依序點擊卡片看說明：')}`
+          : `<span>👇</span> 請依序點擊卡片（點擊會跳出衛教視窗說明功能）：`;
+      }
+    }
+
+    function getKidHelperMessage() {
+      const count = gameState.selectedOrder.length;
+      const hasDoctor = gameState.selectedOrder.includes('doctor');
+      if (count === 0) {
+        return {
+          plain: '小幫手提示：阿伯倒地好不舒服！快先找「醫生小人」打點滴急救！',
+          ruby: toKidRuby('小幫手提示：阿伯倒地好不舒服！快先找「醫生小人」打點滴急救！')
+        };
+      }
+      if (!hasDoctor) {
+        return {
+          plain: '小幫手提示：阿伯還沒打點滴喔！快點選「醫生小人」來幫忙！',
+          ruby: toKidRuby('小幫手提示：阿伯還沒打點滴喔！快點選「醫生小人」來幫忙！')
+        };
+      }
+      if (count < 5) {
+        return {
+          plain: '小幫手提示：太棒了！阿伯站起來囉！把其他健康好習慣卡片都點一點吧！',
+          ruby: toKidRuby('小幫手提示：太棒了！阿伯站起來囉！把其他健康好習慣卡片都點一點吧！')
+        };
+      }
+      return {
+        plain: '小幫手提示：只剩最後一張卡片囉！點完阿伯就充滿活力啦！',
+        ruby: toKidRuby('小幫手提示：只剩最後一張卡片囉！點完阿伯就充滿活力啦！')
+      };
+    }
+
+    function updateKidHelperBanner(shouldSpeak = false) {
+      const banner = document.getElementById('kid-helper-banner');
+      const textEl = document.getElementById('kid-helper-text');
+      if (!banner || !textEl) return;
+
+      if (gameState.userMode === 'kid' && gameState.selectedOrder.length < 6) {
+        const msg = getKidHelperMessage();
+        banner.classList.remove('hidden');
+        textEl.innerHTML = msg.ruby;
+        if (shouldSpeak) {
+          speakText(msg.plain);
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function toggleUserMode() {
+      setUserMode(gameState.userMode === 'adult' ? 'kid' : 'adult');
+    }
+
+    // =========================================================================
+    // 6.5 高齡長輩友善：三段式純文字放大控制 (標準 / 放大 / 特大，維持原版面配置)
+    // =========================================================================
+    const FONT_SCALE_CONFIG = {
+      normal: {
+        headerLabel: '字體:標準',
+        badgeText: '目前：標準 100%'
+      },
+      large: {
+        headerLabel: '字體:放大',
+        badgeText: '目前：文字放大 (+22%)'
+      },
+      xlarge: {
+        headerLabel: '字體:特大',
+        badgeText: '目前：特大文字 (+42%)'
+      }
+    };
+
+    function setFontScale(scale) {
+      if (!FONT_SCALE_CONFIG[scale]) return;
+      gameState.fontScale = scale;
+      const cfg = FONT_SCALE_CONFIG[scale];
+
+      // 1. 透過 data-font-scale 僅針對文字級距放大，保留容器、內距與格線原本的版面尺寸
+      document.documentElement.dataset.fontScale = scale;
+
+      // 2. 更新頂部與首頁按鈕狀態
+      document.getElementById('font-scale-label').textContent = cfg.headerLabel;
+      const titleBadge = document.getElementById('title-font-badge');
+      if (titleBadge) titleBadge.textContent = cfg.badgeText;
+
+      ['normal', 'large', 'xlarge'].forEach(key => {
+        const btn = document.getElementById(`font-btn-${key}`);
+        if (!btn) return;
+        if (key === scale) {
+          btn.className = 'py-2 px-2 rounded-xl border-2 border-emerald-500 bg-white text-emerald-900 font-black text-xs sm:text-sm shadow-sm transition';
+        } else {
+          btn.className = 'py-2 px-2 rounded-xl border-2 border-slate-200 bg-white/70 hover:border-emerald-400 text-slate-700 font-black text-xs sm:text-sm transition';
+        }
+      });
+
+      // 若在遊戲中，刷新進化列標籤呈現
+      if (!document.getElementById('screen-game').classList.contains('hidden')) {
+        renderEvolutionBars();
+      }
+    }
+
+    function cycleFontScale() {
+      const order = ['normal', 'large', 'xlarge'];
+      const nextIdx = (order.indexOf(gameState.fontScale) + 1) % order.length;
+      setFontScale(order[nextIdx]);
+    }
+
+    // =========================================================================
+    // 7. 畫面切換控制
+    // =========================================================================
+    function showScreen(screenId) {
+      ['screen-title', 'screen-cutscene', 'screen-game', 'screen-ending'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(screenId);
+      if (target) target.classList.remove('hidden');
+
+      const topRestartBtn = document.getElementById('btn-restart-top');
+      if (topRestartBtn) {
+        if (screenId === 'screen-title') {
+          topRestartBtn.classList.add('hidden');
+        } else {
+          topRestartBtn.classList.remove('hidden');
+        }
+      }
+    }
+
+    function resetToTitle() {
+      SoundEngine.playSFX('click');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      updateVoiceButtonState(false);
+      SoundEngine.duckForVoice(false);
+      showScreen('screen-title');
+    }
+
+    // =========================================================================
+    // 8. 開頭劇情動畫控制（60歲無症狀高血壓患者運動後飆升至 180/120 mmHg 倒地）
+    // =========================================================================
+    const CUTSCENE_FRAMES = [
+      {
+        badge: '前情提要 (1 / 4)',
+        text: '這是一位 60 歲男性，因為過去身體沒有任何不適症狀，他完全不知道自己患有高血壓。',
+        kidText: '這是一位60歲阿伯，平時沒有不舒服，不知道自己有高血壓。',
+        voiceText: '前情提要第一幕：這是一位60歲男性，因為過去沒有任何症狀，他並不知道自己有高血壓。',
+        renderStage: () => `
+          <svg viewBox="0 0 420 210" class="w-full h-full">
+            <circle cx="350" cy="44" r="24" fill="#fde047" class="anim-pulse" />
+            <ellipse cx="210" cy="186" rx="170" ry="16" fill="#334155" />
+            <g transform="translate(170, 26) scale(0.86)" class="anim-float">
+              ${UncleArt.renderStanding({ mood: 'happy', isWaving: true })}
+            </g>
+            <rect x="30" y="28" width="142" height="36" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <text x="101" y="51" font-size="13" font-weight="900" fill="#7dd3fc" text-anchor="middle">60歲 • 自覺健康無症狀</text>
+          </svg>
+        `
+      },
+      {
+        badge: '前情提要 (2 / 4)',
+        text: '這天他在公園做完運動後，血壓突然急劇飆升到 180 / 120 mmHg（高血壓危象）！',
+        kidText: '這天阿伯運動後，血壓突然變得非常高！',
+        voiceText: '第二幕：這天他在運動後，血壓突然飆升到180除以120毫米汞柱！',
+        kidVoiceText: '第二幕：這天阿伯運動後，血壓突然變得非常高！',
+        renderStage: () => `
+          <svg viewBox="0 0 420 210" class="w-full h-full">
+            <ellipse cx="210" cy="186" rx="170" ry="16" fill="#450a0a" />
+            <g transform="translate(145, 28) scale(0.86)" class="anim-dizzy">
+              ${UncleArt.renderStanding({ mood: 'sweat' })}
+            </g>
+            <g transform="translate(245, 36)" class="anim-pulse">
+              <rect x="0" y="0" width="148" height="68" rx="16" fill="#881337" stroke="#fda4af" stroke-width="2.5" />
+              <text x="74" y="24" font-size="11" font-weight="900" fill="#fecdd3" text-anchor="middle">🚨 血壓急劇飆升</text>
+              <text x="74" y="50" font-size="20" font-weight="900" fill="#ffffff" text-anchor="middle">180 / 120</text>
+            </g>
+          </svg>
+        `
+      },
+      {
+        badge: '前情提要 (3 / 4)',
+        text: '緊接著他出現了「劇烈頭痛、頭暈、噁心、視力模糊」等嚴重危險症狀！',
+        kidText: '阿伯出現頭痛、頭暈、想吐、眼睛模糊，好不舒服！',
+        voiceText: '第三幕：緊接著他出現劇烈頭痛、頭暈、噁心、視力模糊等嚴重症狀！',
+        kidVoiceText: '第三幕：阿伯出現頭痛、頭暈、想吐、眼睛模糊，好不舒服！',
+        renderStage: () => `
+          <svg viewBox="0 0 420 210" class="w-full h-full">
+            <ellipse cx="210" cy="186" rx="170" ry="16" fill="#450a0a" />
+            <g transform="translate(170, 30) scale(0.86)" class="anim-dizzy">
+              ${UncleArt.renderStanding({ mood: 'dizzy' })}
+            </g>
+            <rect x="26" y="24" width="110" height="32" rx="10" fill="#be123c" />
+            <text x="81" y="45" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">💥 劇烈頭痛</text>
+            <rect x="284" y="24" width="110" height="32" rx="10" fill="#be123c" />
+            <text x="339" y="45" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">💫 天旋頭暈</text>
+            <rect x="26" y="102" width="110" height="32" rx="10" fill="#9f1239" />
+            <text x="81" y="123" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">🤢 胸悶噁心</text>
+            <rect x="284" y="102" width="110" height="32" rx="10" fill="#9f1239" />
+            <text x="339" y="123" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">👁️ 視力模糊</text>
+          </svg>
+        `
+      },
+      {
+        badge: '前情提要 (4 / 4)',
+        text: '體力不支的小人隨即倒地！請透過點擊六張治療與照護卡片的順序，幫助阿伯穩定血壓！',
+        kidText: '阿伯體力不支倒地了！快點擊六張卡片救救他！',
+        voiceText: '第四幕：阿伯體力不支倒地！請透過點擊六張治療與照護卡片的順序，幫助阿伯恢復健康！',
+        kidVoiceText: '第四幕：阿伯體力不支倒地了！快點擊六張卡片救救他！',
+        renderStage: () => `
+          <svg viewBox="0 0 420 210" class="w-full h-full">
+            <ellipse cx="210" cy="182" rx="175" ry="18" fill="#334155" />
+            <g transform="translate(135, 118) scale(0.95)">
+              ${UncleArt.renderCollapsed(false)}
+            </g>
+            <rect x="120" y="22" width="180" height="36" rx="12" fill="#e11d48" class="anim-pulse" />
+            <text x="210" y="45" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">🆘 緊急倒地 • 等待救援</text>
+          </svg>
+        `
+      }
+    ];
+
+    function startOpeningCutscene() {
+      unlockAudioAndSpeech();
+      SoundEngine.playSFX('click');
+      gameState.cutsceneIndex = 0;
+      showScreen('screen-cutscene');
+      renderCutsceneFrame();
+    }
+
+    function renderCutsceneFrame() {
+      const idx = gameState.cutsceneIndex;
+      const frame = CUTSCENE_FRAMES[idx];
+      if (!frame) return;
+
+      const isKid = gameState.userMode === 'kid';
+      document.getElementById('cutscene-badge').textContent = frame.badge;
+      document.getElementById('cutscene-stage').innerHTML = frame.renderStage();
+      document.getElementById('cutscene-text').innerHTML = isKid ? toKidRuby(frame.kidText) : frame.text;
+
+      const nextBtn = document.getElementById('btn-cutscene-next');
+      if (idx === CUTSCENE_FRAMES.length - 1) {
+        nextBtn.innerHTML = isKid ? `${toKidRuby('開始搶救阿伯')} 🚑` : '開始治療照護 🚑';
+      } else {
+        nextBtn.innerHTML = isKid ? `${toKidRuby('下一幕')} ▶` : '下一幕 ▶';
+      }
+
+      speakText(isKid && frame.kidVoiceText ? frame.kidVoiceText : frame.voiceText);
+    }
+
+    function nextCutsceneFrame() {
+      unlockAudioAndSpeech();
+      SoundEngine.playSFX('click');
+      if (gameState.cutsceneIndex < CUTSCENE_FRAMES.length - 1) {
+        gameState.cutsceneIndex++;
+        renderCutsceneFrame();
+      } else {
+        initMainGame();
+      }
+    }
+
+    function skipCutsceneToGame() {
+      unlockAudioAndSpeech();
+      SoundEngine.playSFX('click');
+      initMainGame();
+    }
+
+    // =========================================================================
+    // 9. 主遊戲初始化與卡片 / 進化進度列渲染
+    // =========================================================================
+    function initMainGame() {
+      gameState.selectedOrder = [];
+      gameState.shuffledCards = generateShuffledCards();
+      gameState.levels = {
+        doctor: 0,
+        bp_monitor: 0,
+        low_salt: 0,
+        coat: 0,
+        pills: 0,
+        heart: 0
+      };
+      gameState.sysBP = 180;
+      gameState.diaBP = 120;
+      gameState.pendingCardId = null;
+      gameState.activeStageCardId = null;
+      gameState.isCollapsed = true;
+      gameState.hasCoat = false;
+      gameState.comboCount = 0;
+      gameState.triggeredEventIndices = [];
+      gameState.currentRandomEvent = null;
+      gameState.eventBonusScore = 0;
+      gameState.eventPenaltyScore = 0;
+
+      const isKid = gameState.userMode === 'kid';
+      document.getElementById('cards-instruction-title').innerHTML = isKid
+        ? `<span>👇</span> ${toKidRuby('請依序點擊卡片看說明：')}`
+        : `<span>👇</span> 請依序點擊卡片（點擊會跳出衛教視窗說明功能）：`;
+
+      const startNarration = isKid
+        ? toKidRuby('阿伯高血壓倒地了！快點擊下面六張卡片幫幫他！')
+        : '小人因高血壓危象倒地！請點擊下方六張卡片開始治療與照護。';
+      document.getElementById('stage-narration').innerHTML = startNarration;
+
+      updateDashboardUI();
+      updateKidHelperBanner(false);
+      renderEvolutionBars();
+      renderCardsGrid();
+      renderStageScene('collapsed');
+      showScreen('screen-game');
+      if (isKid) {
+        speakText('阿伯倒地好不舒服！快先找醫生小人打點滴急救吧！');
+      } else {
+        speakText('阿伯因高血壓倒地了！請依序點擊下方六張治療與照護卡片，幫助他穩定血壓。');
+      }
+    }
+
+    function restartCurrentGame() {
+      unlockAudioAndSpeech();
+      SoundEngine.playSFX('click');
+      initMainGame();
+    }
+
+    function renderEvolutionBars() {
+      const container = document.getElementById('evolution-bars');
+      const comboBadge = document.getElementById('combo-badge');
+      const orderPreview = document.getElementById('chosen-order-preview');
+      if (!container) return;
+
+      const isKid = gameState.userMode === 'kid';
+
+      if (comboBadge) {
+        if (!isKid && gameState.comboCount > 0) {
+          comboBadge.classList.remove('hidden');
+          comboBadge.textContent = `✨ 連攜加成 x${gameState.comboCount}`;
+        } else {
+          comboBadge.classList.add('hidden');
+        }
+      }
+
+      if (orderPreview) {
+        if (gameState.selectedOrder.length === 0) {
+          orderPreview.innerHTML = isKid ? toKidRuby('尚未選擇卡片') : '尚未選擇卡片';
+        } else {
+          const icons = gameState.selectedOrder.map(id => {
+            const c = CARDS_DATA.find(item => item.id === id);
+            return c ? c.icon : '';
+          });
+          orderPreview.textContent = `已選順序：${icons.join(' → ')}`;
+        }
+      }
+
+      container.innerHTML = '';
+      const displayCards = gameState.shuffledCards.length ? gameState.shuffledCards : CARDS_DATA;
+
+      displayCards.forEach(card => {
+        const lv = gameState.levels[card.id] || 0;
+        const pct = lv === 0 ? 0 : lv === 1 ? 34 : lv === 2 ? 68 : 100;
+        const lvText = lv === 0 ? '未啟動' : lv >= 3 ? 'Lv.MAX' : `Lv.${lv}`;
+        const barColor = lv >= 3 ? 'bg-emerald-500' : lv > 0 ? 'bg-sky-500' : 'bg-slate-200';
+        const textColor = lv >= 3 ? 'text-emerald-600' : lv > 0 ? 'text-sky-700' : 'text-slate-400';
+
+        const item = document.createElement('div');
+        item.className = 'bg-slate-50 rounded-xl p-2 border border-slate-200 flex flex-col gap-1';
+        item.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-black">
+            <span class="truncate text-slate-700">${card.icon} ${isKid ? card.kidName : card.name}</span>
+            <span class="${textColor} shrink-0 ml-1">${lvText}</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} transition-all duration-500 rounded-full" style="width: ${pct}%"></div>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderCardsGrid() {
+      const grid = document.getElementById('cards-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const isKid = gameState.userMode === 'kid';
+
+      gameState.shuffledCards.forEach(card => {
+        const usedIdx = gameState.selectedOrder.indexOf(card.id);
+        const isUsed = usedIdx !== -1;
+        // 小朋友模式下，若還沒找醫生小人急救，給予醫生卡片金色提示外框，協助孩子理解「倒地要先找醫生」
+        const isKidDoctorHint = isKid && !isUsed && card.id === 'doctor' && !gameState.selectedOrder.includes('doctor');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isUsed;
+        btn.onclick = () => openCardModal(card.id);
+        btn.className = isKidDoctorHint
+          ? 'care-card relative bg-amber-50 border-2 border-amber-400 ring-4 ring-amber-300/70 rounded-2xl p-3 flex flex-col items-center justify-between text-center cursor-pointer'
+          : 'care-card relative bg-white border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center justify-between text-center cursor-pointer';
+
+        const badgeHTML = isUsed
+          ? `<span class="absolute top-2 right-2 bg-emerald-500 text-white text-[11px] font-black px-2 py-0.5 rounded-full shadow">第 ${usedIdx + 1} 步</span>`
+          : isKidDoctorHint
+            ? `<span class="absolute top-2 right-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow animate-bounce">先找醫生!</span>`
+            : `<span class="absolute top-2 right-2 bg-sky-100 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-full">未執行</span>`;
+
+        const titleHTML = isKid ? toKidRuby(card.kidName) : card.name;
+        const subHint = isKid ? toKidRuby('點我看說明') : '點擊查看說明';
+
+        btn.innerHTML = `
+          ${badgeHTML}
+          <div class="card-emoji-icon mt-2 mb-1.5 transform transition-transform">${card.icon}</div>
+          <div class="font-black text-slate-800 text-xs sm:text-sm leading-snug break-words w-full">${titleHTML}</div>
+          <div class="text-[11px] text-sky-600 font-bold mt-1">${isUsed ? (isKid ? toKidRuby('已完成') : '已完成執行') : subHint}</div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 10. 卡片衛教彈跳視窗與執行確認
+    // =========================================================================
+    function openCardModal(cardId) {
+      if (gameState.selectedOrder.includes(cardId)) return;
+      const card = CARDS_DATA.find(c => c.id === cardId);
+      if (!card) return;
+
+      unlockAudioAndSpeech();
+      SoundEngine.playSFX('click');
+      gameState.pendingCardId = cardId;
+
+      const isKid = gameState.userMode === 'kid';
+      const stepNum = gameState.selectedOrder.length + 1;
+
+      document.getElementById('modal-card-icon').textContent = card.icon;
+      document.getElementById('modal-card-title').innerHTML = isKid ? toKidRuby(card.kidPopupTitle) : card.popupTitle;
+      document.getElementById('modal-card-step').textContent = `第 ${stepNum} / 6 步`;
+      document.getElementById('modal-card-illus').innerHTML = card.renderCardIllus();
+      document.getElementById('modal-card-desc').innerHTML = isKid ? toKidRuby(card.kidPopupDesc) : card.popupDesc;
+      document.getElementById('modal-card-action').innerHTML = isKid ? toKidRuby(card.kidActionDesc) : card.actionDesc;
+
+      const confirmBtn = document.getElementById('btn-confirm-card');
+      confirmBtn.innerHTML = isKid
+        ? `${toKidRuby('我知道了，請執行！')} ✅`
+        : '我知道了，開始執行！ ✅';
+
+      document.getElementById('modal-card-info').classList.remove('hidden');
+      speakText(isKid ? card.kidVoiceText : card.voiceText);
+    }
+
+    function confirmCardAction() {
+      const cardId = gameState.pendingCardId;
+      if (!cardId) return;
+
+      document.getElementById('modal-card-info').classList.add('hidden');
+      gameState.pendingCardId = null;
+
+      gameState.selectedOrder.push(cardId);
+      gameState.activeStageCardId = cardId;
+
+      if (cardId === 'doctor' || cardId === 'pills' || cardId === 'bp_monitor') {
+        gameState.isCollapsed = false;
+      }
+      if (cardId === 'coat') {
+        gameState.hasCoat = true;
+      }
+
+      applyEvolutionAndBP(cardId);
+      updateDashboardUI();
+      updateKidHelperBanner(false);
+      renderEvolutionBars();
+      renderCardsGrid();
+      renderStageScene(cardId);
+
+      const card = CARDS_DATA.find(c => c.id === cardId);
+      const isKid = gameState.userMode === 'kid';
+      if (card) {
+        document.getElementById('stage-narration').innerHTML = isKid
+          ? toKidRuby(card.kidStageNarration)
+          : card.stageNarration;
+        speakText(isKid ? card.kidStageNarration : card.stageNarration);
+      }
+
+      const stepCount = gameState.selectedOrder.length;
+      if (stepCount === 6) {
+        setTimeout(() => evaluateEnding(), 1350);
+      } else if (isKid && stepCount === 3) {
+        // 小朋友模式在中間第 3 步出現 1 次輕鬆生活小問答，不會太複雜
+        setTimeout(() => checkAndTriggerRandomEvent(), 1100);
+      } else if (!isKid && (stepCount === 2 || stepCount === 4)) {
+        setTimeout(() => checkAndTriggerRandomEvent(), 1100);
+      }
+    }
+
+    // =========================================================================
+    // 11. 治療順序進化演算、連攜組合加成與血壓動態調整
+    // =========================================================================
+    function applyEvolutionAndBP(cardId) {
+      const stepIdx = gameState.selectedOrder.length - 1; // 0 ~ 5
+      const prevId = stepIdx > 0 ? gameState.selectedOrder[stepIdx - 1] : null;
+      let evolvedAny = false;
+      let toastMsg = '';
+
+      // 兒童模式專用：以孩子直覺為核心（先找醫生打點滴急救，後續 5 項生活照護任何順序都能升級 Lv.MAX）
+      if (gameState.userMode === 'kid') {
+        if (cardId === 'doctor') {
+          gameState.levels.doctor = 3;
+          gameState.sysBP -= 28;
+          gameState.diaBP -= 18;
+          toastMsg = '🚑 急救成功！醫生打點滴 Lv.MAX';
+          evolvedAny = true;
+        } else if (gameState.selectedOrder.includes('doctor')) {
+          gameState.levels[cardId] = 3;
+          gameState.sysBP -= 10;
+          gameState.diaBP -= 6;
+          gameState.comboCount++;
+          toastMsg = '⭐ 好習慣達成！進化 Lv.MAX';
+          evolvedAny = true;
+        } else {
+          // 還沒先找醫生急救就點生活卡片，給予溫和等級 1 並提醒先找醫生
+          gameState.levels[cardId] = 1;
+          gameState.sysBP -= 4;
+          gameState.diaBP -= 2;
+        }
+        gameState.sysBP = Math.max(118, Math.min(200, gameState.sysBP));
+        gameState.diaBP = Math.max(76, Math.min(130, gameState.diaBP));
+        if (evolvedAny) {
+          SoundEngine.playSFX('evolve');
+          if (toastMsg) triggerStageToast(toastMsg);
+        } else {
+          SoundEngine.playSFX('click');
+        }
+        return;
+      }
+
+      // 成人衛教模式：完整臨床順序與連攜進化判定
+      // 基礎啟動該項目
+      gameState.levels[cardId] = Math.max(gameState.levels[cardId], 1);
+
+      // 臨床黃金順序判定：
+      // 1. 第 1 步優先「醫生小人」打點滴緊急降壓
+      if (cardId === 'doctor') {
+        if (stepIdx === 0) {
+          gameState.levels.doctor = 3;
+          gameState.sysBP -= 28;
+          gameState.diaBP -= 18;
+          evolvedAny = true;
+          toastMsg = '🚑 及時急救！醫生點滴 Lv.MAX';
+        } else {
+          gameState.levels.doctor = 2;
+          gameState.sysBP -= 14;
+          gameState.diaBP -= 8;
+        }
+      }
+
+      // 2.「藥丸」與「醫生小人」形成醫藥黃金連攜
+      if (cardId === 'pills') {
+        if (gameState.levels.doctor >= 2) {
+          gameState.levels.pills = stepIdx <= 2 ? 3 : 2;
+          gameState.sysBP -= 16;
+          gameState.diaBP -= 10;
+          if (prevId === 'doctor') {
+            gameState.comboCount++;
+            toastMsg = '✨ 醫藥黃金連攜！按時服藥 Lv.MAX';
+          }
+          evolvedAny = true;
+        } else {
+          // 危象倒地未先就醫就直接吞藥
+          gameState.levels.pills = 1;
+          gameState.sysBP -= 4;
+        }
+      }
+
+      // 3.「上臂臂帶式電子血壓計」搭配醫藥追蹤，形成科學監測連攜
+      if (cardId === 'bp_monitor') {
+        if (gameState.levels.doctor >= 2 && (gameState.levels.pills >= 2 || stepIdx <= 2)) {
+          gameState.levels.bp_monitor = 3;
+          if (gameState.levels.pills >= 2) gameState.levels.pills = 3;
+          gameState.sysBP -= 12;
+          gameState.diaBP -= 8;
+          if (prevId === 'pills' || prevId === 'doctor') {
+            gameState.comboCount++;
+            toastMsg = '📊 科學監測連攜！血壓計 Lv.MAX';
+          }
+          evolvedAny = true;
+        } else {
+          gameState.levels.bp_monitor = 1;
+          gameState.sysBP -= 4;
+        }
+      }
+
+      // 4.「低鹽飲食」在醫療穩定後執行效果最佳
+      if (cardId === 'low_salt') {
+        if (gameState.levels.doctor >= 2 && stepIdx >= 2) {
+          gameState.levels.low_salt = 3;
+          gameState.sysBP -= 10;
+          gameState.diaBP -= 6;
+          if (prevId === 'bp_monitor' || prevId === 'pills') {
+            gameState.comboCount++;
+            toastMsg = '🥗 飲食控鈉連攜！低鹽飲食 Lv.MAX';
+          }
+          evolvedAny = true;
+        } else {
+          gameState.levels.low_salt = stepIdx === 0 ? 1 : 2;
+          gameState.sysBP -= 3;
+        }
+      }
+
+      // 5.「大衣」冬季保暖避免血管收縮
+      if (cardId === 'coat') {
+        if (gameState.levels.doctor >= 2 && stepIdx >= 2) {
+          gameState.levels.coat = 3;
+          gameState.sysBP -= 8;
+          gameState.diaBP -= 5;
+          if (prevId === 'low_salt') {
+            gameState.comboCount++;
+            toastMsg = '🧥 暖心護血管連攜！保暖大衣 Lv.MAX';
+          }
+          evolvedAny = true;
+        } else {
+          gameState.levels.coat = stepIdx === 0 ? 1 : 2;
+          gameState.sysBP -= 3;
+        }
+      }
+
+      // 6.「愛心」心情放鬆、情緒穩定、規律生活不熬夜（壓軸收尾全滿級）
+      if (cardId === 'heart') {
+        if (gameState.levels.doctor >= 2 && stepIdx >= 3) {
+          gameState.levels.heart = 3;
+          // 帶動已完成的生活照護項目一併升至滿級
+          ['low_salt', 'coat', 'bp_monitor', 'pills'].forEach(k => {
+            if (gameState.levels[k] >= 2) gameState.levels[k] = 3;
+          });
+          gameState.sysBP -= 10;
+          gameState.diaBP -= 6;
+          gameState.comboCount++;
+          toastMsg = '❤️ 身心平衡連攜！活力滿點 Lv.MAX';
+          evolvedAny = true;
+        } else {
+          gameState.levels.heart = stepIdx === 0 ? 1 : 2;
+          gameState.sysBP -= 3;
+        }
+      }
+
+      // 夾住合理生理血壓範圍
+      gameState.sysBP = Math.max(116, Math.min(210, gameState.sysBP));
+      gameState.diaBP = Math.max(74, Math.min(135, gameState.diaBP));
+
+      if (evolvedAny) {
+        SoundEngine.playSFX('evolve');
+        if (toastMsg) triggerStageToast(toastMsg);
+      } else {
+        SoundEngine.playSFX('click');
+      }
+    }
+
+    function triggerStageToast(text) {
+      const fg = document.getElementById('stage-fg-effects');
+      if (!fg) return;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('transform', 'translate(340, 62)');
+      g.setAttribute('class', 'anim-toast-up');
+      g.innerHTML = `
+        <rect x="-135" y="-18" width="270" height="32" rx="16" fill="#0f172a" fill-opacity="0.9" stroke="#34d399" stroke-width="2" />
+        <text x="0" y="3" font-size="13" font-weight="900" fill="#6ee7b7" text-anchor="middle">${text}</text>
+      `;
+      fg.appendChild(g);
+      setTimeout(() => {
+        if (g.parentNode) g.parentNode.removeChild(g);
+      }, 1500);
+    }
+
+    function updateDashboardUI() {
+      const bpDisplay = document.getElementById('bp-display');
+      const bpCard = document.getElementById('bp-card');
+      const stepDisplay = document.getElementById('step-display');
+      const statusDisplay = document.getElementById('status-display');
+
+      bpDisplay.innerHTML = `${gameState.sysBP} / ${gameState.diaBP} <span class="text-xs font-bold">mmHg</span>`;
+      stepDisplay.textContent = `第 ${gameState.selectedOrder.length} / 6 步`;
+
+      if (gameState.sysBP >= 160) {
+        bpCard.className = 'bg-rose-50 rounded-xl p-2.5 border-2 border-rose-300 flex flex-col justify-center transition-colors duration-300';
+        bpDisplay.className = 'text-lg sm:text-xl font-black text-rose-600 font-game';
+        statusDisplay.className = 'text-sm sm:text-base font-black text-rose-600';
+        statusDisplay.textContent = gameState.isCollapsed ? '🚨 劇烈不適倒地' : '⚠️ 血壓仍偏高';
+      } else if (gameState.sysBP >= 135) {
+        bpCard.className = 'bg-amber-50 rounded-xl p-2.5 border-2 border-amber-300 flex flex-col justify-center transition-colors duration-300';
+        bpDisplay.className = 'text-lg sm:text-xl font-black text-amber-600 font-game';
+        statusDisplay.className = 'text-sm sm:text-base font-black text-amber-600';
+        statusDisplay.textContent = '🩺 逐步回穩觀察中';
+      } else {
+        bpCard.className = 'bg-emerald-50 rounded-xl p-2.5 border-2 border-emerald-300 flex flex-col justify-center transition-colors duration-300';
+        bpDisplay.className = 'text-lg sm:text-xl font-black text-emerald-600 font-game';
+        statusDisplay.className = 'text-sm sm:text-base font-black text-emerald-600';
+        statusDisplay.textContent = '✨ 血壓平穩有活力';
+      }
+
+      // 更新舞台左上角即時心電圖顏色與心率
+      const ecgText = document.getElementById('ecg-bpm-text');
+      const ecgPath = document.getElementById('ecg-wave-path');
+      if (ecgText && ecgPath) {
+        const bpm = Math.max(68, Math.round(gameState.sysBP * 0.72));
+        const color = gameState.sysBP >= 160 ? '#f43f5e' : (gameState.sysBP >= 135 ? '#f59e0b' : '#10b981');
+        ecgText.textContent = `❤️ HR: ${bpm} bpm`;
+        ecgText.setAttribute('fill', color);
+        ecgPath.setAttribute('stroke', color);
+      }
+    }
+
+    // =========================================================================
+    // 12. 主視覺 SVG 舞台動畫（完整呈現六張卡片專屬人物與環境特效）
+    // =========================================================================
+    function renderStageScene(sceneKey) {
+      const bgLayer = document.getElementById('stage-bg-effects');
+      const propsLayer = document.getElementById('stage-props');
+      const patientLayer = document.getElementById('stage-patient');
+      const doctorLayer = document.getElementById('stage-doctor');
+      const fgLayer = document.getElementById('stage-fg-effects');
+
+      bgLayer.innerHTML = '';
+      propsLayer.innerHTML = '';
+      patientLayer.innerHTML = '';
+      doctorLayer.innerHTML = '';
+      fgLayer.innerHTML = '';
+
+      const warmCoat = gameState.hasCoat || sceneKey === 'coat';
+
+      if (sceneKey === 'collapsed') {
+        patientLayer.innerHTML = `
+          <g transform="translate(260, 175) scale(1.05)">
+            ${UncleArt.renderCollapsed(warmCoat)}
+          </g>
+        `;
+        return;
+      }
+
+      if (sceneKey === 'doctor') {
+        // 1. 醫生小人給予藥物治療（打點滴）
+        propsLayer.innerHTML = `
+          <g transform="translate(230, 62)">
+            <rect x="0" y="0" width="6" height="195" rx="3" fill="#64748b" />
+            <rect x="-14" y="192" width="34" height="8" rx="4" fill="#475569" />
+            <rect x="10" y="12" width="26" height="48" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5" />
+            <circle cx="23" cy="68" r="3.5" fill="#0284c7" class="anim-drip" />
+            <path d="M23 60 Q45 120 82 145" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-dasharray="5 3" />
+          </g>
+        `;
+        patientLayer.innerHTML = `
+          <g transform="translate(295, 100)">
+            ${UncleArt.renderStanding({ mood: 'normal', isWarm: warmCoat })}
+          </g>
+        `;
+        doctorLayer.innerHTML = `
+          <g transform="translate(415, 104)" class="anim-float">
+            <rect x="22" y="122" width="14" height="32" rx="6" fill="#1e293b" />
+            <rect x="44" y="122" width="14" height="32" rx="6" fill="#1e293b" />
+            <rect x="16" y="64" width="48" height="62" rx="18" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <path d="M32 64 L40 84 L48 64" fill="#38bdf8" />
+            <circle cx="40" cy="38" r="24" fill="#fed7aa" />
+            <rect x="22" y="10" width="36" height="14" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <path d="M37 14 H43 M40 11 V17" stroke="#ef4444" stroke-width="2.5" />
+            <circle cx="32" cy="38" r="2.8" fill="#1e293b" />
+            <circle cx="48" cy="38" r="2.8" fill="#1e293b" />
+            <path d="M35 48 Q40 53 45 48" stroke="#be123c" stroke-width="2.2" fill="none" />
+            <text x="40" y="-4" font-size="13" font-weight="900" fill="#0369a1" text-anchor="middle">👨‍⚕️ 點滴治療中</text>
+          </g>
+        `;
+        return;
+      }
+
+      if (sceneKey === 'bp_monitor') {
+        // 2. 上臂臂帶式電子血壓計：坐著＋小桌子＋手臂放桌上與心臟同高＋Q版血壓機綁上臂
+        propsLayer.innerHTML = `
+          <!-- 椅子 -->
+          <rect x="232" y="188" width="54" height="10" rx="4" fill="#0284c7" />
+          <rect x="236" y="198" width="8" height="58" fill="#0369a1" />
+          <rect x="272" y="198" width="8" height="58" fill="#0369a1" />
+          <!-- 小桌子 -->
+          <rect x="322" y="172" width="115" height="12" rx="5" fill="#d97706" stroke="#92400e" stroke-width="2" />
+          <rect x="334" y="184" width="10" height="72" fill="#b45309" />
+          <rect x="414" y="184" width="10" height="72" fill="#b45309" />
+          <!-- 桌上Q版電子血壓計主機 -->
+          <rect x="378" y="128" width="46" height="44" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+          <rect x="385" y="135" width="32" height="18" rx="4" fill="#bae6fd" />
+          <text x="401" y="147" font-size="9" font-weight="900" fill="#0369a1" text-anchor="middle">${gameState.sysBP}/${gameState.diaBP}</text>
+          <circle cx="401" cy="162" r="4" fill="#10b981" class="anim-pulse" />
+          <!-- 連接氣管 -->
+          <path d="M378 156 Q360 162 346 158" stroke="#334155" stroke-width="2.5" fill="none" />
+        `;
+        patientLayer.innerHTML = `
+          <g transform="translate(226, 94)">
+            <!-- 坐姿雙腿 -->
+            <path d="M36 96 H68 V146" stroke="#334155" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- 軀幹 -->
+            <rect x="16" y="54" width="46" height="52" rx="18" fill="${warmCoat ? '#dc2626' : '#2563eb'}" />
+            <!-- 手臂平放在小桌子上（與心臟同高） -->
+            <rect x="52" y="64" width="66" height="14" rx="7" fill="#fed7aa" stroke="#fdba74" stroke-width="1.5" />
+            <!-- 綁在上臂處的Q版臂帶 -->
+            <rect x="68" y="61" width="26" height="20" rx="5" fill="#0ea5e9" stroke="#0369a1" stroke-width="2" />
+            <!-- 頭部 -->
+            <g transform="translate(-2, -6)">
+              ${UncleArt.renderHead('happy', warmCoat)}
+            </g>
+          </g>
+        `;
+        fgLayer.innerHTML = `
+          <line x1="250" y1="164" x2="435" y2="164" stroke="#ec4899" stroke-width="2.2" stroke-dasharray="6 4" />
+          <rect x="276" y="52" width="168" height="28" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2" />
+          <text x="360" y="70" font-size="12" font-weight="900" fill="#be185d" text-anchor="middle">❤️ 手臂平放桌面與心臟同高</text>
+        `;
+        return;
+      }
+
+      if (sceneKey === 'low_salt') {
+        // 3. 低鹽飲食：吃水煮清淡口味的蔬菜
+        propsLayer.innerHTML = `
+          <rect x="332" y="176" width="104" height="12" rx="5" fill="#d97706" />
+          <rect x="346" y="188" width="10" height="68" fill="#b45309" />
+          <rect x="412" y="188" width="10" height="68" fill="#b45309" />
+          <!-- 水煮清淡蔬菜碗 -->
+          <path d="M356 154 H412 L404 176 H364 Z" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+          <text x="384" y="150" font-size="24" text-anchor="middle">🥦</text>
+          <text x="368" y="152" font-size="18" text-anchor="middle">🥬</text>
+          <text x="400" y="152" font-size="18" text-anchor="middle">🥕</text>
+        `;
+        patientLayer.innerHTML = `
+          <g transform="translate(248, 100)">
+            ${UncleArt.renderStanding({ mood: 'happy', isWarm: warmCoat })}
+          </g>
+        `;
+        fgLayer.innerHTML = `
+          <rect x="250" y="48" width="210" height="30" rx="15" fill="#ecfdf5" stroke="#34d399" stroke-width="2" />
+          <text x="355" y="67" font-size="12" font-weight="900" fill="#047857" text-anchor="middle">🥗 享用清淡蔬菜 • 遠離高鈉食物</text>
+        `;
+        return;
+      }
+
+      if (sceneKey === 'coat') {
+        // 4. 大衣：穿著大衣戴帽手套，旁邊有吹風和雪花特效，但阿伯很溫暖
+        bgLayer.innerHTML = `
+          <rect x="0" y="0" width="680" height="300" fill="#e0f2fe" opacity="0.55" />
+        `;
+        patientLayer.innerHTML = `
+          <g transform="translate(300, 100)">
+            ${UncleArt.renderStanding({ mood: 'happy', isWarm: true })}
+          </g>
+        `;
+        fgLayer.innerHTML = `
+          <!-- 吹風與雪花特效 -->
+          <g class="anim-wind">
+            <path d="M470 95 Q420 85 385 100" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <path d="M495 135 Q435 125 395 140" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round" />
+            <text x="455" y="88" font-size="24">🌬️</text>
+          </g>
+          <text x="220" y="45" font-size="22" class="anim-snow-1">❄️</text>
+          <text x="430" y="38" font-size="24" class="anim-snow-2">❄️</text>
+          <text x="260" y="65" font-size="18" class="anim-snow-3">❄️</text>
+          <text x="465" y="72" font-size="20" class="anim-snow-1">❄️</text>
+          <rect x="255" y="48" width="185" height="30" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+          <text x="347" y="67" font-size="12" font-weight="900" fill="#b45309" text-anchor="middle">🧣 大衣帽套保暖中 • 暖呼呼</text>
+        `;
+        return;
+      }
+
+      if (sceneKey === 'pills') {
+        // 5. 藥丸：按時服藥
+        patientLayer.innerHTML = `
+          <g transform="translate(295, 100)">
+            ${UncleArt.renderStanding({ mood: 'happy', isWarm: warmCoat })}
+          </g>
+        `;
+        fgLayer.innerHTML = `
+          <g transform="translate(390, 130)" class="anim-float">
+            <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#fb7185" stroke-width="2.5" />
+            <text x="0" y="8" font-size="24" text-anchor="middle">💊</text>
+          </g>
+          <g transform="translate(245, 135)" class="anim-float">
+            <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5" />
+            <text x="0" y="7" font-size="22" text-anchor="middle">🥛</text>
+          </g>
+          <rect x="255" y="48" width="185" height="30" rx="15" fill="#fff1f2" stroke="#fb7185" stroke-width="2" />
+          <text x="347" y="67" font-size="12" font-weight="900" fill="#be123c" text-anchor="middle">💊 定期回診 • 按時服藥控壓</text>
+        `;
+        return;
+      }
+
+      if (sceneKey === 'heart') {
+        // 6. 愛心：雙手叉腰充滿活力，旁邊有太陽特效
+        bgLayer.innerHTML = `
+          <g transform="translate(530, 62)">
+            <circle cx="0" cy="0" r="32" fill="#fde047" />
+            <g class="anim-sun">
+              <line x1="0" y1="-48" x2="0" y2="-38" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="0" y1="38" x2="0" y2="48" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="-48" y1="0" x2="-38" y2="0" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="38" y1="0" x2="48" y2="0" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="-34" y1="-34" x2="-27" y2="-27" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="27" y1="27" x2="34" y2="34" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="34" y1="-34" x2="27" y2="-27" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="-27" y1="27" x2="-34" y2="34" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+            </g>
+          </g>
+        `;
+        patientLayer.innerHTML = `
+          <g transform="translate(298, 98)" class="anim-float">
+            ${UncleArt.renderStanding({ mood: 'happy', isWarm: warmCoat, isEnergetic: true })}
+          </g>
+        `;
+        fgLayer.innerHTML = `
+          <text x="255" y="118" font-size="24" class="anim-pulse">❤️</text>
+          <text x="415" y="118" font-size="24" class="anim-pulse">✨</text>
+          <rect x="245" y="48" width="205" height="30" rx="15" fill="#fefce8" stroke="#facc15" stroke-width="2" />
+          <text x="347" y="67" font-size="12" font-weight="900" fill="#a16207" text-anchor="middle">☀️ 心情放鬆規律作息 • 充滿活力</text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 13. 治療中突發情境考驗 & 三種結局結算
+    // =========================================================================
+    function checkAndTriggerRandomEvent() {
+      const availableIndices = RANDOM_EVENTS
+        .map((_, idx) => idx)
+        .filter(idx => !gameState.triggeredEventIndices.includes(idx));
+
+      if (availableIndices.length === 0) return;
+
+      const pickIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+      gameState.triggeredEventIndices.push(pickIdx);
+      const ev = RANDOM_EVENTS[pickIdx];
+      gameState.currentRandomEvent = ev;
+
+      const isKid = gameState.userMode === 'kid';
+      document.getElementById('event-modal-illus').innerHTML = ev.renderIllus();
+      document.getElementById('event-modal-title').innerHTML = isKid ? toKidRuby(ev.kidTitle) : ev.title;
+      document.getElementById('event-modal-desc').innerHTML = isKid ? toKidRuby(ev.kidDesc) : ev.desc;
+      document.getElementById('event-opt-a-text').innerHTML = isKid ? toKidRuby(ev.kidOptA) : ev.optA;
+      document.getElementById('event-opt-b-text').innerHTML = isKid ? toKidRuby(ev.kidOptB) : ev.optB;
+
+      // 重設重選提示框與選項 B 按鈕狀態
+      const retryBanner = document.getElementById('event-retry-banner');
+      if (retryBanner) retryBanner.classList.add('hidden');
+      const optBBtn = document.getElementById('btn-event-opt-b');
+      if (optBBtn) {
+        optBBtn.disabled = false;
+        optBBtn.classList.remove('opacity-50');
+      }
+
+      document.getElementById('modal-random-event').classList.remove('hidden');
+      SoundEngine.playSFX('event');
+      speakText(ev.voiceText);
+    }
+
+    function resolveRandomEvent(choice) {
+      const ev = gameState.currentRandomEvent;
+      if (!ev) return;
+
+      const isKid = gameState.userMode === 'kid';
+
+      // 小朋友模式若不小心選錯（B），不扣分懲罰，而是溫柔引導孩子重新選擇健康做法
+      if (isKid && choice === 'B') {
+        SoundEngine.playSFX('bad');
+        const retryBanner = document.getElementById('event-retry-banner');
+        const optBBtn = document.getElementById('btn-event-opt-b');
+        if (optBBtn) {
+          optBBtn.disabled = true;
+          optBBtn.classList.add('opacity-50');
+        }
+        if (retryBanner) {
+          retryBanner.innerHTML = toKidRuby(ev.kidRetryHint);
+          retryBanner.classList.remove('hidden');
+        }
+        speakText(ev.kidRetryHint);
+        return;
+      }
+
+      document.getElementById('modal-random-event').classList.add('hidden');
+
+      if (choice === 'A') {
+        gameState.eventBonusScore += 1;
+        gameState.sysBP = Math.max(118, gameState.sysBP - 6);
+        gameState.diaBP = Math.max(76, gameState.diaBP - 4);
+        if (gameState.levels[ev.relatedCard] > 0) {
+          gameState.levels[ev.relatedCard] = Math.min(3, gameState.levels[ev.relatedCard] + 1);
+        }
+        SoundEngine.playSFX('good');
+        const fb = isKid ? ev.kidGoodFeedback : ev.goodFeedback;
+        triggerStageToast(isKid ? '🌟 答對了！小幫手好棒' : '🌟 突發應變正確！血壓更穩定');
+        document.getElementById('stage-narration').innerHTML = isKid ? toKidRuby(fb) : fb;
+        speakText(fb);
+      } else {
+        gameState.eventPenaltyScore += 1;
+        gameState.sysBP = Math.min(205, gameState.sysBP + 14);
+        gameState.diaBP = Math.min(130, gameState.diaBP + 9);
+        SoundEngine.playSFX('bad');
+        triggerStageToast('⚠️ 應變錯誤！血壓突然回升');
+        document.getElementById('stage-narration').innerHTML = ev.badFeedback;
+        speakText(ev.badFeedback);
+      }
+
+      gameState.currentRandomEvent = null;
+      updateDashboardUI();
+      renderEvolutionBars();
+    }
+
+    function evaluateEnding() {
+      const isKid = gameState.userMode === 'kid';
+      const firstCard = gameState.selectedOrder[0];
+      const maxCount = Object.values(gameState.levels).filter(v => v >= 3).length;
+
+      // 三種結局判定：
+      // 小朋友模式：只要第一步先找「醫生小人」急救，就能達成開心的完美結局；若未先找醫生則給予溫和鼓勵的思考結局（不出現嚇人的死亡結局）
+      // 成人模式：保留完整三種結局（完美穩定 / 順序可再思考 / 醫療不當死亡）
+      let endingType = 2;
+      if (isKid) {
+        endingType = firstCard === 'doctor' ? 1 : 2;
+      } else {
+        if (firstCard !== 'doctor' && (gameState.sysBP >= 158 || gameState.eventPenaltyScore >= 2)) {
+          endingType = 3;
+        } else if (firstCard === 'doctor' && maxCount >= 5 && gameState.sysBP <= 135 && gameState.eventPenaltyScore === 0) {
+          endingType = 1;
+        } else if (firstCard !== 'doctor' && maxCount < 3) {
+          endingType = 3;
+        } else {
+          endingType = 2;
+        }
+      }
+
+      const badgeEl = document.getElementById('ending-badge');
+      const titleEl = document.getElementById('ending-title');
+      const illusEl = document.getElementById('ending-illustration');
+      const descEl = document.getElementById('ending-desc');
+      let voiceSummary = '';
+
+      if (endingType === 1) {
+        badgeEl.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-black mb-3 shadow-sm bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badgeEl.innerHTML = isKid
+          ? `🏆 ${toKidRuby('超級健康小幫手')} • Lv.MAX`
+          : '🏆 完美結局 • 全部進化 Lv.MAX';
+        titleEl.innerHTML = isKid
+          ? toKidRuby('太棒了！阿伯變得超級健康有活力！')
+          : '給予完善的醫療使高血壓患者狀態穩定';
+        illusEl.className = 'w-full max-w-sm h-44 rounded-3xl border-4 border-emerald-400 bg-gradient-to-b from-sky-100 to-emerald-100 shadow-inner flex items-center justify-center mb-4 overflow-hidden';
+        illusEl.innerHTML = `
+          <svg viewBox="0 0 320 170" class="w-full h-full">
+            <circle cx="272" cy="36" r="20" fill="#fde047" class="anim-pulse" />
+            <g transform="translate(122, 12) scale(0.84)" class="anim-float">
+              ${UncleArt.renderStanding({ mood: 'happy', isWarm: true, isEnergetic: true })}
+            </g>
+            <text x="64" y="96" font-size="28">🎉</text>
+            <text x="256" y="106" font-size="28">❤️</text>
+          </svg>
+        `;
+        const kidMsg = '你是超厲害的健康小幫手！你先請醫生小人幫阿伯打點滴急救，又幫阿伯按時吃藥、量血壓、吃清淡蔬菜、穿大衣保暖和保持好心情，阿伯現在充滿活力！';
+        const adultMsg = `太棒了！你先請醫生小人緊急點滴降壓，再依序建立規律服藥、早晚與心臟同高量血壓、低鹽飲食、冬季保暖與情緒放鬆的好習慣，阿伯血壓穩定在 ${gameState.sysBP}/${gameState.diaBP} mmHg，重獲健康！`;
+        descEl.innerHTML = isKid ? toKidRuby(kidMsg) : adultMsg;
+        voiceSummary = isKid
+          ? '太棒了！你是超厲害的健康小幫手！阿伯在你的照顧下變得超級健康有活力！'
+          : `恭喜達成完美結局！給予完善的醫療使高血壓患者狀態穩定。阿伯血壓已穩定在${gameState.sysBP}除以${gameState.diaBP}毫米汞柱，重獲健康！`;
+      } else if (endingType === 2) {
+        badgeEl.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-black mb-3 shadow-sm bg-amber-100 text-amber-800 border border-amber-300';
+        badgeEl.innerHTML = isKid
+          ? `💡 ${toKidRuby('再試一次會更棒喔')}`
+          : '💡 思考結局 • 照護順序可再優化';
+        titleEl.innerHTML = isKid
+          ? toKidRuby('差一點點就成功囉！順序可以再想一想！')
+          : '醫療過程的順序及知識可以再思考，如何對患者才是最有利的治療';
+        illusEl.className = 'w-full max-w-sm h-44 rounded-3xl border-4 border-amber-400 bg-gradient-to-b from-amber-50 to-slate-100 shadow-inner flex items-center justify-center mb-4 overflow-hidden';
+        illusEl.innerHTML = `
+          <svg viewBox="0 0 320 170" class="w-full h-full">
+            <g transform="translate(122, 14) scale(0.84)">
+              ${UncleArt.renderStanding({ mood: 'normal', isWarm: gameState.hasCoat })}
+            </g>
+            <text x="72" y="75" font-size="30">🤔</text>
+            <text x="248" y="75" font-size="28">📋</text>
+          </svg>
+        `;
+        const kidMsg = '阿伯倒地時好不舒服，要先第一時間請「醫生小人」打點滴急救，再做吃藥、量血壓、吃蔬菜和保暖喔！我們再玩一次試試看吧！';
+        const adultMsg = `阿伯雖然暫時脫離險境（目前血壓 ${gameState.sysBP}/${gameState.diaBP} mmHg），但治療與日常照護的先後順序或突發狀況應對還可以更完善！試著先急救降壓、再規律服藥與量血壓，最後搭配飲食、保暖與作息調整看看吧！`;
+        descEl.innerHTML = isKid ? toKidRuby(kidMsg) : adultMsg;
+        voiceSummary = isKid
+          ? '差一點點就成功囉！阿伯倒地時要先找醫生小人打點滴急救，我們再玩一次試試看吧！'
+          : '醫療過程的順序及知識可以再思考，如何對患者才是最有利的治療。試著調整卡片先後順序再挑戰一次吧！';
+      } else {
+        badgeEl.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-black mb-3 shadow-sm bg-rose-100 text-rose-800 border border-rose-300';
+        badgeEl.textContent = '🚨 悲劇結局 • 延誤黃金急救時機';
+        titleEl.textContent = '給予患者醫療不當，使患者死亡';
+        illusEl.className = 'w-full max-w-sm h-44 rounded-3xl border-4 border-rose-400 bg-slate-900 shadow-inner flex items-center justify-center mb-4 overflow-hidden';
+        illusEl.innerHTML = `
+          <svg viewBox="0 0 320 170" class="w-full h-full">
+            <g transform="translate(95, 92) scale(0.95)">
+              ${UncleArt.renderCollapsed(false)}
+            </g>
+            <text x="160" y="42" font-size="16" font-weight="900" fill="#fda4af" text-anchor="middle">💔 高血壓危象未優先急救</text>
+          </svg>
+        `;
+        const msg = '患者已出現 180/120 mmHg 並伴隨劇烈頭痛、視力模糊倒地，屬於高血壓急症！必須第一時間請「醫生小人」給予藥物點滴急救，若延誤就醫或應變錯誤，將導致嚴重併發症甚至死亡。';
+        descEl.textContent = msg;
+        voiceSummary = '給予患者醫療不當，使患者死亡。高血壓危象倒地時，必須第一時間請醫生小人給予緊急治療！';
+      }
+
+      // 產生本次點擊順序與各項目最終進化等級回顧列表
+      const summaryList = document.getElementById('ending-summary-list');
+      summaryList.innerHTML = '';
+      gameState.selectedOrder.forEach((id, idx) => {
+        const card = CARDS_DATA.find(c => c.id === id);
+        if (!card) return;
+        const lv = gameState.levels[id];
+        const lvLabel = lv >= 3 ? 'Lv.MAX' : `Lv.${lv}`;
+        const row = document.createElement('div');
+        row.className = 'bg-white rounded-xl px-3 py-2 border border-slate-200 flex items-center justify-between';
+        row.innerHTML = `
+          <span class="font-bold text-slate-700">${isKid ? toKidRuby(`第${idx + 1}步：`) : `第 ${idx + 1} 步：`}${card.icon} ${isKid ? toKidRuby(card.kidName) : card.name}</span>
+          <span class="font-black ${lv >= 3 ? 'text-emerald-600' : 'text-amber-600'}">${lvLabel}</span>
+        `;
+        summaryList.appendChild(row);
+      });
+
+      showScreen('screen-ending');
+      if (endingType === 1) {
+        SoundEngine.playSFX('win');
+      } else if (endingType === 2) {
+        SoundEngine.playSFX('event');
+      } else {
+        SoundEngine.playSFX('bad');
+      }
+      speakText(voiceSummary);
+    }
+
+    // =========================================================================
+    // 14. 遊戲解說彈跳視窗控制（支援小朋友注音版與成人版）
+    // =========================================================================
+    function openHelpModal() {
+      unlockAudioAndSpeech();
+      SoundEngine.playSFX('click');
+      const isKid = gameState.userMode === 'kid';
+      const titleEl = document.getElementById('help-modal-title');
+      const bodyEl = document.getElementById('help-modal-body');
+
+      if (isKid) {
+        titleEl.innerHTML = toKidRuby('遊戲解說與高血壓小知識');
+        bodyEl.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+            <h4 class="font-black text-rose-700 mb-1">📖 ${toKidRuby('故事背景')}</h4>
+            <p class="leading-relaxed">${toKidRuby('60歲阿伯平時沒有不舒服，不知道自己有高血壓。這天運動後血壓飆高倒地，快點擊六張卡片救救他！')}</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
+            <h4 class="font-black text-sky-700 mb-1">🎮 ${toKidRuby('怎麼玩呢？')}</h4>
+            <p class="leading-relaxed">${toKidRuby('第一步要先找「醫生小人」打點滴急救！接著把吃藥、量血壓、吃清淡蔬菜、穿大衣保暖和開心愛心都點一點，就能讓阿伯恢復健康喔！')}</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+            <h4 class="font-black text-amber-700 mb-1">⚡ ${toKidRuby('健康小問答')}</h4>
+            <p class="leading-relaxed">${toKidRuby('中間會出現簡單的生活小問題，幫阿伯選出健康的做法吧！')}</p>
+          </div>
+        `;
+        speakText('遊戲解說：第一步要先找醫生小人打點滴急救！接著把吃藥、量血壓、吃清淡蔬菜、穿大衣保暖和開心愛心都點一點，就能讓阿伯恢復健康喔！');
+      } else {
+        titleEl.textContent = '遊戲解說與高血壓衛教規則';
+        bodyEl.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+            <h4 class="font-black text-rose-700 mb-1">📖 故事背景：無症狀的高血壓危象</h4>
+            <p>主角是一位 60 歲男性，因為過去沒有任何不適症狀，並不知道自己患有高血壓。這天運動後血壓驟升至 <strong>180/120 mmHg</strong>，出現<strong>劇烈頭痛、頭暈、噁心、視力模糊</strong>並倒地。</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
+            <h4 class="font-black text-sky-700 mb-1">🎮 進化論玩法與六張卡片機制</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>每局開始時六張卡片皆會<strong>隨機洗牌</strong>，點擊卡片會跳出衛教視窗並由 <strong>AI 語音朗讀</strong>。</li>
+              <li>正確的臨床照護順序（急救點滴 → 規律服藥與早晚量血壓 → 低鹽飲食與冬季保暖 → 情緒穩定規律作息）可觸發連攜加成，讓六項指標皆進化至 <strong>Lv.MAX</strong>。</li>
+              <li>治療過程中會隨機出現<strong>突發情境狀況</strong>（如寒流來襲、高鈉食物誘惑、想自行停藥等），考驗臨場衛教判斷。</li>
+            </ul>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+            <h4 class="font-black text-emerald-700 mb-1">🏆 三種結局條件</h4>
+            <p>1. <strong>完美結局</strong>：全部進化 MAX 且血壓穩定達標。<br/>2. <strong>思考結局</strong>：順序或突發狀況處理仍有改善空間。<br/>3. <strong>悲劇結局</strong>：未能在危象倒地時優先急救，導致醫療不當死亡。</p>
+          </div>
+        `;
+        speakText('遊戲解說：主角是60歲無症狀高血壓男性，運動後血壓飆升至180/120倒地。請依照正確醫療與照護順序點擊六張卡片，並通過突發情境考驗，讓所有項目進化至最高等級！');
+      }
+
+      document.getElementById('modal-help').classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      SoundEngine.playSFX('click');
+      if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateVoiceButtonState(false);
+      SoundEngine.duckForVoice(false);
+      document.getElementById('modal-help').classList.add('hidden');
+    }
+
+    // 頁面載入完成初始化首頁插畫、預設模式與字體級距
+    window.onload = function () {
+      renderTitleHeroIllustration();
+      setUserMode('adult');
+      setFontScale('normal');
+    };
+  </script>
+</body>
+</html>

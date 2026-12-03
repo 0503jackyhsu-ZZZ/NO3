@@ -1,0 +1,12 @@
+﻿asset_id,file_or_module_path,type,related_feature_or_card,description,creator_and_license
+AST-01,index.html#UncleArt.renderStanding,Inline SVG Vector,首頁與立姿角色基礎造型,60歲花白頭髮、銀框老花眼鏡、慈祥濃眉Q版阿伯向量角色（支援normal/happy/dizzy/sweat表情與揮手/叉腰動作）,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-02,index.html#UncleArt.renderCollapsed,Inline SVG Vector,開頭第4幕與急症倒地狀態,60歲高血壓阿伯運動後血壓180/120 mmHg急症痛苦倒地與暈眩星星動畫圖素,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-03,index.html#renderStageScene('doctor'),Inline SVG Vector,doctor（醫生小人）,醫生小人登場與點滴架動畫，為倒地阿伯施打點滴進行緊急降壓處置,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-04,index.html#renderStageScene('bp_monitor'),Inline SVG Vector,bp_monitor（上臂臂帶式電子血壓計）,阿伯坐姿於小桌旁，上臂綁定臂帶式電子血壓計且手臂平放桌面與心臟同高輔助線,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-05,index.html#renderStageScene('low_salt'),Inline SVG Vector,low_salt（低鹽飲食）,餐桌與水煮清淡蔬菜碗插畫，搭配禁食高鈉加工食品（香腸/醬菜）圖示,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-06,index.html#renderStageScene('coat'),Inline SVG Vector + CSS Keyframes,coat（大衣）,阿伯穿著紅色保暖大衣、黃色圍巾與毛帽手套，搭配anim-wind吹風與anim-snow雪花粒子特效,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-07,index.html#renderStageScene('pills'),Inline SVG Vector,pills（藥丸）,降血壓藥丸與溫開水圖示，搭配定期回診按時服藥視覺提示,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-08,index.html#renderStageScene('heart'),Inline SVG Vector + CSS Keyframes,heart（愛心）,阿伯雙手叉腰充滿活力姿態，搭配右上角旋轉太陽光芒（anim-sun）與愛心特效,陳詩妤設計／許睿哲向量化（專案內部原創授權）
+AST-09,index.html#stage-ecg-monitor,Inline SVG Vector + CSS Keyframes,即時生理心電圖監視器,左上角即時心電圖波形（anim-ecg）與動態心率（HR bpm），隨血壓數值變色警示,第3組原創設計（專案內部原創授權）
+AST-10,index.html#SoundEngine,Web Audio / Tone.js Procedural,治癒系背景音樂與互動音效,Cmaj7-Am7-Fmaj7-G6 柔和電鋼琴和弦與馬林巴旋律，含點擊、升級、突發事件與結局音效（支持Auto-Ducking）,第3組程式合成（專案內部原創授權）
+AST-11,index.html#speakText,Web Speech API (speechSynthesis),AI 語音自動導讀系統,瀏覽器原生繁體中文（zh-TW）語音合成朗讀，支援成人與小朋友語速/音調自適應,瀏覽器原生API（無外部付費金鑰）
